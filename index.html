@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sayan Pattanayak | Senior Full-Stack Engineer & UI/UX Developer</title>
+  <meta name="description"
+    content="Official Portfolio of Sayan Pattanayak - Full-Stack Software Engineer, UI/UX Architect, and Creative Technology Specialist.">
+  <meta name="keywords"
+    content="Sayan Pattanayak, Full Stack Developer, Software Engineer, React, Node.js, Web Development Portfolio">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/sp_logo.png?v=1">
+  <link rel="apple-touch-icon" href="assets/sp_logo.png?v=1">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="intro-active">
+
+  <!-- Fullscreen Intro Animation Overlay -->
+  <div class="intro-overlay" id="intro-overlay" role="dialog" aria-modal="true" aria-label="Website intro animation">
+    <video id="intro-video" class="intro-video" data-src-desktop="assets/intro.mp4" data-src-mobile="assets/intro_mobile.mp4" autoplay playsinline preload="auto"></video>
+
+    <div class="intro-controls">
+      <button type="button" class="intro-btn intro-sound-btn" id="intro-sound-btn" aria-label="Mute intro sound">
+        <i class="fa-solid fa-volume-high" id="intro-sound-icon"></i>
+        <span id="intro-sound-label">Sound On</span>
+      </button>
+
+      <button type="button" class="intro-btn intro-skip-btn" id="intro-skip-btn" aria-label="Skip intro animation">
+        <span>Skip Intro</span>
+        <i class="fa-solid fa-forward-step"></i>
+      </button>
+    </div>
+
+    <div class="intro-progress-track" aria-hidden="true">
+      <div class="intro-progress-bar" id="intro-progress-bar"></div>
+    </div>
+  </div>
+  <noscript>
+    <style>
+      body.intro-active { overflow: auto !important; height: auto !important; }
+      .intro-overlay { display: none !important; }
+    </style>
+  </noscript>
+
+  <!-- Ambient Light Background & Animated Canvas -->
+  <div class="ambient-bg">
+    <div class="cursor-spotlight" id="cursor-spotlight"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Modern Custom Interactive Animated Cursor (Unified Atomic Container) -->
+  <div class="custom-cursor" id="custom-cursor">
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+  </div>
+  <canvas id="cursor-particles-canvas" class="cursor-particles-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <img src="assets/sp_logo.png?v=1" alt="Sayan Pattanayak Logo" class="logo-img">
+        <span>SAYAN<span class="gradient-text">.PATTANAYAK</span></span>
+      </a>
+
+      <!-- Dimmed Glass Backdrop Overlay for Mobile Navigation -->
+      <div class="nav-overlay" id="nav-overlay"></div>
+
+      <!-- Navigation Drawer Links -->
+      <ul class="nav-links" id="nav-links">
+        <div class="mobile-drawer-header">
+          <div class="mobile-drawer-brand">
+            <img src="assets/sp_logo.png?v=1" alt="Sayan Pattanayak Logo" class="mobile-drawer-logo">
+            <span>SAYAN<span class="gradient-text">.P</span></span>
+          </div>
+          <button class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close navigation menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <li><a href="#home" class="nav-link active"><i class="fa-solid fa-house nav-icon-mob"></i><span>Home</span></a>
+        </li>
+        <li><a href="#about" class="nav-link"><i class="fa-solid fa-user nav-icon-mob"></i><span>About</span></a></li>
+        <li><a href="#education" class="nav-link"><i
+              class="fa-solid fa-graduation-cap nav-icon-mob"></i><span>Education</span></a></li>
+        <li><a href="#skills" class="nav-link"><i class="fa-solid fa-code nav-icon-mob"></i><span>Skills</span></a></li>
+        <li><a href="#projects" class="nav-link"><i
+              class="fa-solid fa-laptop-code nav-icon-mob"></i><span>Projects</span></a></li>
+        <li><a href="#hardware-gallery" class="nav-link"><i
+              class="fa-solid fa-camera-retro nav-icon-mob"></i><span>Hardware</span></a></li>
+        <li><a href="#experience" class="nav-link"><i
+              class="fa-solid fa-briefcase nav-icon-mob"></i><span>Experience</span></a></li>
+        <li><a href="#certifications" class="nav-link"><i
+              class="fa-solid fa-award nav-icon-mob"></i><span>Certificates</span></a></li>
+        <li><a href="#resume" class="nav-link"><i class="fa-solid fa-file-invoice nav-icon-mob"></i><span>CV /
+              Resume</span></a></li>
+        <li><a href="#contact" class="nav-link"><i
+              class="fa-solid fa-paper-plane nav-icon-mob"></i><span>Contact</span></a></li>
+        <li class="mobile-cta-item"><a href="#contact" class="btn btn-primary nav-hire-btn"><span>Hire Me</span> <i
+              class="fa-solid fa-arrow-right"></i></a></li>
+
+        <div class="mobile-drawer-footer">
+          <p>Connect with Sayan</p>
+          <div class="mobile-socials">
+            <a href="https://github.com/sayan3239" target="_blank" aria-label="GitHub Profile"><i
+                class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/sayan-pattanayak-46a5a43b9?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+              target="_blank" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.facebook.com/share/19fe4xYdyu/" target="_blank" aria-label="Facebook Profile"><i
+                class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/s_a_n_t_a32?igsi=MWRrbG45cTNydTBrNA==" target="_blank"
+              aria-label="Instagram Profile"><i class="fa-brands fa-instagram"></i></a>
+            <a href="mailto:pattanayaksayan20@gmail.com" aria-label="Email Direct"><i
+                class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+      </ul>
+
+      <!-- Navbar Action Controls (Sound Toggle, Theme Toggle & Mobile Menu) -->
+      <div class="nav-controls">
+        <button class="sound-toggle-btn" id="sound-toggle-btn" aria-label="Toggle click sound effects"
+          aria-pressed="true" title="Click Sound: ON">
+          <i class="fa-solid fa-volume-high" id="sound-toggle-icon"></i>
+        </button>
+
+        <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle light and dark theme"
+          title="Toggle Light/Dark Mode">
+          <i class="fa-solid fa-moon theme-icon-moon"></i>
+          <i class="fa-solid fa-sun theme-icon-sun"></i>
+        </button>
+
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="nav-links">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badges-bar">
+          <div class="badge-status">
+            <span class="status-dot"></span>
+            <span>Available for New Projects & Roles</span>
+          </div>
+          <div class="visitor-badge-pill" id="hero-visitor-badge" title="Live Portfolio Visits">
+            <i class="fa-solid fa-eye"></i>
+            <span>Visits: <strong id="visitor-visits-hero">--</strong></span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          Hello, I'm <br>
+          <span class="gradient-text">Sayan Pattanayak</span>
+        </h1>
+
+        <h3 style="font-size: 1.5rem; font-weight: 500; margin-bottom: 20px;">
+          I build <span class="hero-typewriter" id="typewriter"></span>
+        </h3>
+
+        <p class="hero-bio">
+          Passionate <strong class="hero-text-bold">Full-Stack Software Engineer</strong> &amp; <strong
+            class="hero-text-bold">UI/UX Architect</strong> crafting <span class="hero-highlight-pill">ultra-fast web
+            applications</span>, <span class="hero-highlight-pill">scalable backends</span>, and <span
+            class="hero-highlight-pill">sleek digital experiences</span>. Turning complex technical challenges into
+          <strong class="gradient-text" style="font-weight: 800;">elegant solutions</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <span>Explore Work</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <button onclick="openCvModal()" class="btn btn-secondary btn-cv-view" title="Preview Official CV PDF">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>View CV</span>
+          </button>
+          <a href="#contact" class="btn btn-secondary">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Get In Touch</span>
+          </a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/sayan3239" target="_blank" class="social-link" title="GitHub Profile">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/sayan-pattanayak-46a5a43b9?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            target="_blank" class="social-link" title="LinkedIn Profile">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://www.facebook.com/share/19fe4xYdyu/" target="_blank" class="social-link"
+            title="Facebook Profile">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://www.instagram.com/s_a_n_t_a32?igsi=MWRrbG45cTNydTBrNA==" target="_blank" class="social-link"
+            title="Instagram Profile">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="mailto:pattanayaksayan20@gmail.com" class="social-link" title="Email Direct">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Floating Idea Badge (Gear + Bulb) -->
+        <div class="hero-sticker sticker-idea floating-anim-1">
+          <div class="sticker-icon-combo">
+            <i class="fa-solid fa-gear gear-spin"></i>
+            <i class="fa-solid fa-lightbulb bulb-glow"></i>
+          </div>
+        </div>
+
+        <!-- Floating Code Braces Sticker Left -->
+        <div class="hero-sticker sticker-brace-left floating-anim-2">
+          <span>{ }</span>
+        </div>
+
+        <!-- Floating Sparkle Sticker Right -->
+        <div class="hero-sticker sticker-sparkle-right floating-anim-3">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+
+        <div class="avatar-frame" title="Hover to flip card">
+          <div class="avatar-flip-inner">
+            <!-- Front Side: Profile Photo -->
+            <div class="avatar-flip-front">
+              <img src="assets/avatar.jpg" alt="Sayan Pattanayak Profile Photo" class="avatar-img">
+            </div>
+
+            <!-- Back Side: Welcome Message (Rotated 180deg) -->
+            <div class="avatar-flip-back">
+              <div class="welcome-card-content">
+                <div class="welcome-icon-box">
+                  <i class="fa-solid fa-hand-sparkles"></i>
+                </div>
+                <h3>Welcome to My Portfolio Account!</h3>
+                <p>Glad to have you here! Explore my projects, credentials, and engineering work below.</p>
+                <div class="welcome-badge-pill">
+                  <span class="status-dot"></span> Active Developer
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verify Badge Sticker Bottom Right -->
+          <div class="verify-badge-sticker">
+            <div class="verify-icon"><i class="fa-solid fa-check"></i></div>
+            <span>Verify</span>
+          </div>
+        </div>
+
+        <div class="avatar-badges-row" style="position: relative;">
+          <!-- Floating mini brace sticker above card -->
+          <div class="mini-float-brace floating-anim-2"
+            style="position: absolute; top: -20px; left: 42%; z-index: 8; font-family: var(--font-mono); font-weight: 800; color: #06b6d4; font-size: 1.1rem; background: rgba(255, 255, 255, 0.9); padding: 2px 8px; border-radius: 8px; box-shadow: 0 4px 12px rgba(6,182,212,0.25); border: 1px solid rgba(6,182,212,0.3);">
+            { }</div>
+
+          <!-- Stat Badge 1 -->
+          <div class="stat-badge-card stat-badge-wide">
+            <div class="card-icon" style="background: rgba(79, 70, 229, 0.12); color: var(--accent-primary);">
+              <i class="fa-solid fa-circle-nodes"></i>
+            </div>
+            <div class="card-text">
+              <h4>3+ End-to-End Projects</h4>
+              <p>Developed Scalable Full-Stack Solutions (React, Node.js, AWS)</p>
+            </div>
+          </div>
+
+          <!-- Stat Badge 2 -->
+          <div class="stat-badge-card stat-badge-wide">
+            <div class="card-icon" style="background: rgba(6, 182, 212, 0.15); color: var(--accent-secondary);">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <div class="card-text">
+              <h4>Optimized Load Time by 40%</h4>
+              <p>Measurable Performance Improvements in Key Client Applications</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">/// BIOGRAPHY</span>
+        <h2 class="section-title">Driven by <span class="gradient-text">Innovation & Precision</span></h2>
+        <p class="section-desc">A peek into my background, engineering philosophy, and passion for building high-impact
+          software.</p>
+      </div>
+
+      <div class="stats-grid" style="max-width: 900px; margin: 0 auto;">
+        <div class="stat-item">
+          <div class="stat-number" data-target="1">0</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="5">0</div>
+          <div class="stat-label">Robotics Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="5">0</div>
+          <div class="stat-label">Technologies Explored</div>
+        </div>
+      </div>
+
+      <!-- LIVE GITHUB CONTRIBUTIONS GRAPH (Synced with github.com/sayan3239) -->
+      <div class="gh-contrib-wrapper" id="github-contributions" data-username="sayan3239">
+        <div class="gh-contrib-top">
+          <h3 class="gh-contrib-heading" id="gh-contrib-heading">
+            <span id="gh-contrib-total">--</span> contributions in the last year
+          </h3>
+          <div class="gh-contrib-meta">
+            <a href="https://github.com/sayan3239" target="_blank" rel="noopener noreferrer" class="gh-profile-pill"
+              title="View GitHub Profile (@sayan3239)">
+              <i class="fa-brands fa-github"></i>
+              <span>@sayan3239</span>
+              <span class="gh-live-dot" title="Synced with GitHub"></span>
+            </a>
+            <button type="button" class="gh-refresh-btn" id="gh-refresh-btn" title="Sync latest GitHub contributions"
+              aria-label="Sync latest GitHub contributions">
+              <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="gh-contrib-card">
+          <div class="gh-contrib-scroll" id="gh-contrib-scroll">
+            <div class="gh-contrib-graph" id="gh-contrib-graph" role="img"
+              aria-label="GitHub contribution calendar for sayan3239">
+              <div class="gh-loading-state">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                <span>Syncing live contributions from GitHub (@sayan3239)...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="gh-contrib-footer">
+            <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile/why-are-my-contributions-not-showing-up-on-my-profile"
+              target="_blank" rel="noopener noreferrer" class="gh-learn-link">
+              Learn how we count contributions
+            </a>
+            <div class="gh-legend" aria-label="Contribution intensity legend">
+              <span>Less</span>
+              <span class="gh-cell" data-level="0" aria-hidden="true"></span>
+              <span class="gh-cell" data-level="1" aria-hidden="true"></span>
+              <span class="gh-cell" data-level="2" aria-hidden="true"></span>
+              <span class="gh-cell" data-level="3" aria-hidden="true"></span>
+              <span class="gh-cell" data-level="4" aria-hidden="true"></span>
+              <span>More</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="gh-tooltip" id="gh-tooltip" role="tooltip" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & COLLEGE DETAILS SECTION -->
+  <section id="education">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">/// ACADEMIC BACKGROUND</span>
+        <h2 class="section-title">College & <span class="gradient-text">Education Details</span></h2>
+        <p class="section-desc">My academic qualifications, degree specializations, and educational achievements.</p>
+      </div>
+
+      <div class="education-grid">
+        <!-- College Detail Card 1 -->
+        <div class="education-card">
+          <div class="edu-head">
+            <div class="edu-icon edu-icon-photo" id="btech-edu-photo"
+              onclick="openPhotoModal('assets/adamas_university.jpg', 'Adamas University', 'Bachelor of Technology (B.Tech) — Computer Science &amp; Engineering', 'Barasat, North 24 Parganas, West Bengal', document.getElementById('btech-edu-year')?.textContent || '2025 – 2026 (2nd Year)')"
+              title="Click to view full Adamas University photo">
+              <img src="assets/adamas_university.jpg" alt="Adamas University Knowledge City Gate Photo" class="edu-icon-img">
+            </div>
+            <div class="edu-title-box">
+              <span class="edu-year" id="btech-edu-year">2025 – 2026 (2nd Year)</span>
+              <h3 class="edu-degree">Bachelor of Technology (B.Tech)</h3>
+              <p class="edu-college">Adamas University</p>
+            </div>
+          </div>
+          <div class="edu-badges">
+            <span class="edu-badge"><i class="fa-solid fa-laptop-code"></i> Computer Science & Engineering</span>
+            <span class="edu-badge edu-badge-highlight"><i class="fa-solid fa-user-graduate"></i> <span
+                id="btech-year-badge-text">2nd Year Student</span></span>
+            <span class="edu-badge"><i class="fa-solid fa-location-dot"></i> Barasat, North 24 Parganas</span>
+          </div>
+          <p class="edu-desc">
+            Currently pursuing B.Tech in Computer Science & Engineering at Adamas University. Actively building
+            full-stack web applications, studying algorithms, and mastering modern software architectures.
+          </p>
+          <div class="edu-subjects-wrapper">
+            <span class="subject-tag">Data Structures & Algorithms</span>
+            <span class="subject-tag">Object-Oriented Programming (Java/C++)</span>
+            <span class="subject-tag">Full-Stack Web Development</span>
+            <span class="subject-tag">Database Management Systems</span>
+            <span class="subject-tag">Discrete Mathematics</span>
+          </div>
+        </div>
+
+        <!-- School / Higher Secondary Card 2 -->
+        <div class="education-card">
+          <div class="edu-head">
+            <div class="edu-icon edu-icon-photo"
+              onclick="openPhotoModal('assets/school_logo.jpg', 'Bajarpur Ram Krishna High School (WBCHSE)', 'Higher Secondary (10+2 Science) — Science Stream (PCM)', 'Bajarpur, East Medinipur, West Bengal', '2018 – 2025')"
+              title="Click to view full school photo">
+              <img src="assets/school_logo.jpg" alt="Bajarpur Ram Krishna High School Gate Photo" class="edu-icon-img">
+            </div>
+            <div class="edu-title-box">
+              <span class="edu-year">2018 – 2025</span>
+              <h3 class="edu-degree">Higher Secondary (10+2 Science)</h3>
+              <p class="edu-college">Bajarpur Ram Krishna High School (WBCHSE)</p>
+            </div>
+          </div>
+          <div class="edu-badges">
+            <span class="edu-badge"><i class="fa-solid fa-flask"></i> Science Stream (PCM)</span>
+            <span class="edu-badge edu-badge-highlight"><i class="fa-solid fa-award"></i> 75.9% Marks</span>
+          </div>
+          <p class="edu-desc">
+            Completed Higher Secondary Education at Bajarpur Ram Krishna High School focusing on Mathematics, Physics,
+            Chemistry, and Biology.
+          </p>
+          <div class="edu-subjects-wrapper">
+            <span class="subject-tag">Mathematics</span>
+            <span class="subject-tag">Physics</span>
+            <span class="subject-tag">Chemistry</span>
+            <span class="subject-tag">Biology</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">/// TECH SPECS</span>
+        <h2 class="section-title">Technical <span class="gradient-text">Proficiency Matrix</span></h2>
+        <p class="section-desc">Languages, frameworks, and modern developer tooling I master to build scalable
+          applications.</p>
+      </div>
+
+      <div class="skills-tabs">
+        <button class="tab-btn active" data-category="all">All Skills</button>
+        <button class="tab-btn" data-category="frontend">Frontend</button>
+        <button class="tab-btn" data-category="backend">Backend & DB</button>
+        <button class="tab-btn" data-category="tools">Tools & DevOps</button>
+      </div>
+
+      <div class="skills-grid" id="skills-container">
+        <!-- Skill Item 1 -->
+        <div class="skill-card" data-category="frontend">
+          <div class="skill-head">
+            <div class="skill-info">
+              <i class="fa-brands fa-react skill-icon"></i>
+              <span class="skill-name">React.js & Next.js</span>
+            </div>
+            <span class="skill-status status-learning">Learning</span>
+          </div>
+        </div>
+
+        <!-- Skill Item 2 -->
+        <div class="skill-card" data-category="frontend">
+          <div class="skill-head">
+            <div class="skill-info">
+              <i class="fa-brands fa-js skill-icon" style="color: #f7df1e;"></i>
+              <span class="skill-name">JavaScript ES6+ & TypeScript</span>
+            </div>
+            <span class="skill-status status-in-progress">In Progress</span>
+          </div>
+        </div>
+
+        <!-- Skill Item 3 -->
+        <div class="skill-card" data-category="backend">
+          <div class="skill-head">
+            <div class="skill-info">
+              <i class="fa-brands fa-node-js skill-icon" style="color: #68a063;"></i>
+              <span class="skill-name">Node.js & Express</span>
+            </div>
+            <span class="skill-status status-learning">Learning</span>
+          </div>
+        </div>
+
+        <!-- Skill Item 4 -->
+        <div class="skill-card" data-category="backend">
+          <div class="skill-head">
+            <div class="skill-info">
+              <i class="fa-brands fa-python skill-icon" style="color: #3776ab;"></i>
+              <span class="skill-name">Python & Django / FastAPI</span>
+            </div>
+            <span class="skill-status status-learning">Learning</span>
+          </div>
+        </div>
+
+        <!-- Skill Item 5 -->
+        <div class="skill-card" data-category="frontend">
+          <div class="skill-head">
+            <div class="skill-info">
+              <i class="fa-brands fa-css3-alt skill-icon" style="color: #264de4;"></i>
+              <span class="skill-name">CSS3 / Tailwind / Glassmorphism</span>
+            </div>
+            <span class="skill-status status-practicing">Practicing</span>
+          </div>
+        </div>
+
+        <!-- Skill Item 6 -->
+        <div class="skill-card" data-category="backend">
+          <div class="skill-head">
+            <div class="skill-info">
+              <i class="fa-solid fa-database skill-icon" style="color: #336791;"></i>
+              <span class="skill-name">PostgreSQL & MongoDB</span>
+            </div>
+            <span class="skill-status status-learning">Learning</span>
+          </div>
+        </div>
+
+        <!-- Skill Item 7 -->
+        <div class="skill-card" data-category="tools">
+          <div class="skill-head">
+            <div class="skill-info">
+              <i class="fa-brands fa-docker skill-icon" style="color: #0db7ed;"></i>
+              <span class="skill-name">Docker & Kubernetes</span>
+            </div>
+            <span class="skill-status status-exploring">Exploring</span>
+          </div>
+        </div>
+
+        <!-- Skill Item 8 -->
+        <div class="skill-card" data-category="tools">
+          <div class="skill-head">
+            <div class="skill-info">
+              <i class="fa-brands fa-git-alt skill-icon" style="color: #f05032;"></i>
+              <span class="skill-name">Git & GitHub Actions</span>
+            </div>
+            <span class="skill-status status-practicing">Practicing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SHOWCASE SECTION -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">/// PORTFOLIO SHOWCASE</span>
+        <h2 class="section-title">Featured <span class="gradient-text">Projects & Work</span></h2>
+        <p class="section-desc">A selection of recent applications, software architectures, and UI/UX creations built by
+          Sayan Pattanayak.</p>
+      </div>
+
+      <div class="portfolio-filters">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="web">Web Applications</button>
+        <button class="filter-btn" data-filter="analytics">AI & Analytics</button>
+        <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: MediPulse AI Health Checker -->
+        <div class="project-card" data-category="web analytics">
+          <div class="project-img-wrapper">
+            <img src="assets/project_health.jpg" alt="MediPulse AI Health Checker Platform" class="project-img">
+            <div
+              style="position: absolute; top: 15px; left: 15px; z-index: 5; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(6, 182, 212, 0.4); padding: 6px 14px; border-radius: 30px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.4);">
+              <img src="assets/medipulse_logo.png" alt="MediPulse AI Logo"
+                style="width: 24px; height: 24px; object-fit: contain; border-radius: 6px;">
+              <span style="font-size: 0.82rem; font-weight: 700; color: #ffffff; letter-spacing: 0.5px;">MediPulse
+                AI</span>
+            </div>
+            <div class="project-overlay">
+              <a href="https://aihealthcheckerproject.vercel.app/" target="_blank" class="social-link"
+                title="Live Preview (MediPulse AI)"><i class="fa-solid fa-up-right-from-square"></i></a>
+              <a href="https://aihealthcheckerproject.vercel.app/" target="_blank" class="social-link"
+                title="Official Vercel Deployment"><i class="fa-solid fa-laptop-code"></i></a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag"
+                style="background: rgba(6, 182, 212, 0.12); color: var(--accent-secondary); border-color: rgba(6, 182, 212, 0.3); display: inline-flex; align-items: center; gap: 6px;"><img
+                  src="assets/medipulse_logo.png" alt="Logo"
+                  style="width: 16px; height: 16px; object-fit: contain; border-radius: 3px;"> Live Vercel App</span>
+              <span class="tag">AI Health Triage</span>
+              <span class="tag">Next.js / React</span>
+              <span class="tag">Gemini LLM Chat</span>
+              <span class="tag">Report & Skin AI</span>
+            </div>
+            <h3 class="project-title" style="display: flex; align-items: center; gap: 10px;">
+              <img src="assets/medipulse_logo.png" alt="MediPulse AI Official Logo"
+                style="width: 38px; height: 38px; object-fit: contain; border-radius: 10px; border: 1px solid rgba(6, 182, 212, 0.35); background: #090d16; padding: 4px; box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);">
+              <a href="https://aihealthcheckerproject.vercel.app/" target="_blank"
+                style="color: inherit; text-decoration: none; flex: 1;">MediPulse AI Health Checker <i
+                  class="fa-solid fa-arrow-up-right-from-square"
+                  style="font-size: 0.85rem; color: var(--accent-secondary); margin-left: 4px;"></i></a>
+            </h3>
+            <p class="project-desc">
+              Next-Gen intelligent healthcare diagnostic system featuring 3D body symptom triage, AI medical report &
+              lab test explainer, live skin disease detection, 24/7 Gemini doctor consult chat, and optical pulse rate
+              checker.
+            </p>
+          </div>
+        </div>
+
+        <!-- Project 2: TitanX Robotics Cyber Portal -->
+        <div class="project-card" data-category="web analytics">
+          <div class="project-img-wrapper">
+            <img src="assets/project_titanx.jpg" alt="TitanX Robotics Cyber Portal" class="project-img">
+            <div
+              style="position: absolute; top: 15px; left: 15px; z-index: 5; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(0, 240, 255, 0.4); padding: 6px 14px; border-radius: 30px; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.4);">
+              <img src="assets/titanx_logo.jpg" alt="TitanX Robotics Logo"
+                style="width: 24px; height: 24px; object-fit: cover; border-radius: 6px;">
+              <span style="font-size: 0.82rem; font-weight: 700; color: #ffffff; letter-spacing: 0.5px;">TitanX
+                Robotics</span>
+            </div>
+            <div class="project-overlay">
+              <a href="https://titan-x-robotics.vercel.app/" target="_blank" class="social-link"
+                title="Live Cyber Portal"><i class="fa-solid fa-up-right-from-square"></i></a>
+              <a href="https://robotics-builder-studio.vercel.app/studio" target="_blank" class="social-link"
+                title="Robotics Builder Studio"><i class="fa-solid fa-gears"></i></a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag"
+                style="background: rgba(0, 240, 255, 0.12); color: #00f0ff; border-color: rgba(0, 240, 255, 0.3); display: inline-flex; align-items: center; gap: 6px;"><img
+                  src="assets/titanx_logo.jpg" alt="Logo"
+                  style="width: 16px; height: 16px; object-fit: cover; border-radius: 3px;"> Live Vercel App</span>
+              <span class="tag">Autonomous Drones</span>
+              <span class="tag">3D Builder Studio</span>
+              <span class="tag">AI Telemetry</span>
+              <span class="tag">Firebase Auth</span>
+            </div>
+            <h3 class="project-title" style="display: flex; align-items: center; gap: 10px;">
+              <img src="assets/titanx_logo.jpg" alt="TitanX Robotics Official Logo"
+                style="width: 38px; height: 38px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(0, 240, 255, 0.35); background: #090d16; padding: 4px; box-shadow: 0 4px 12px rgba(0, 240, 255, 0.2);">
+              <a href="https://titan-x-robotics.vercel.app/" target="_blank"
+                style="color: inherit; text-decoration: none; flex: 1;">TitanX Robotics Cyber Portal <i
+                  class="fa-solid fa-arrow-up-right-from-square"
+                  style="font-size: 0.85rem; color: #00f0ff; margin-left: 4px;"></i></a>
+            </h3>
+            <p class="project-desc">
+              Next-generation cyber portal for autonomous robotics, AI mesh systems, real-time drone telemetry, and 3D
+              CAD Robotics Builder Studio with Google Auth & Firebase integration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARDWARE PROJECT PHOTO GALLERY SECTION -->
+  <section id="hardware-gallery">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">/// HARDWARE LAB &amp; GALLERY</span>
+        <h2 class="section-title">Hardware Project <span class="gradient-text">Photo Gallery</span></h2>
+        <p class="section-desc">Real-world hardware prototypes, embedded robotics builds, and live campus demonstration
+          moments.</p>
+      </div>
+
+      <div class="hardware-stack-container">
+        <div class="hardware-stack-deck" id="hardware-stack-deck">
+
+          <!-- Slide 1: MPPT Solar Powerbank -->
+          <div class="hardware-slide-item pos-0">
+              <div class="hardware-photo-card featured">
+                <div class="hardware-photo-frame"
+                  onclick="openPhotoModal('assets/hardware_project_1.jpg', 'MPPT Solar Powerbank', 'MPPT Solar Powerbank hardware prototype demonstrated on campus with dual solar panels, power management circuitry, and portable battery charging.', 'Adamas University, Barasat, Kolkata', '27 Nov 2026')"
+                  title="Click to view full photo">
+                  <img src="assets/hardware_project_1.jpg"
+                    alt="Sayan Pattanayak holding MPPT Solar Powerbank hardware project at Adamas University"
+                    class="hardware-photo-img">
+                  <div class="hardware-photo-badge">
+                    <i class="fa-solid fa-solar-panel"></i>
+                    <span>Hardware Build</span>
+                  </div>
+                  <div class="hardware-photo-overlay">
+                    <div class="hardware-zoom-pill">
+                      <i class="fa-solid fa-magnifying-glass-plus"></i>
+                      <span>View Full Photo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hardware-photo-body">
+                  <div class="hardware-meta-pills">
+                    <span class="hardware-meta-pill"><i class="fa-regular fa-calendar"></i> 27 Nov 2026</span>
+                    <span class="hardware-meta-pill hardware-meta-loc"><i class="fa-solid fa-location-dot"></i> Adamas
+                      University, Barasat</span>
+                  </div>
+
+                  <h3 class="hardware-photo-title">MPPT Solar Powerbank</h3>
+
+                  <p class="hardware-photo-desc">
+                    MPPT Solar Powerbank hardware prototype demonstrated on campus at Adamas University, integrating
+                    dual solar panels, Maximum Power Point Tracking (MPPT) charging circuitry, and portable power
+                    storage.
+                  </p>
+
+                  <div class="hardware-photo-tags">
+                    <span class="tag">MPPT</span>
+                    <span class="tag">Solar Powerbank</span>
+                    <span class="tag">Embedded Hardware</span>
+                    <span class="tag">Campus Build</span>
+                  </div>
+
+                  <div class="hardware-photo-actions">
+                    <button class="btn btn-primary photo-zoom-btn"
+                      onclick="openPhotoModal('assets/hardware_project_1.jpg', 'MPPT Solar Powerbank', 'MPPT Solar Powerbank hardware prototype demonstrated on campus with dual solar panels, power management circuitry, and portable battery charging.', 'Adamas University, Barasat, Kolkata', '27 Nov 2026')">
+                      <i class="fa-solid fa-expand"></i>
+                      <span>Enlarge Photo</span>
+                    </button>
+                    <a href="assets/hardware_project_1.jpg" target="_blank" class="btn btn-secondary">
+                      <i class="fa-solid fa-up-right-from-square"></i>
+                      <span>Original Image</span>
+                    </a>
+                  </div>
+
+                  <div class="cert-card-bottom-strip hardware-card-bottom-strip">
+                    <span class="cert-build-label">HARDWARE PROJECT 01</span>
+                    <button class="cert-next-link" onclick="nextHardwareSlide()">
+                      CLICK TO NEXT <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: RC Control Car (3-Photo Collage) -->
+            <div class="hardware-slide-item pos-1">
+              <div class="hardware-photo-card featured hardware-collage-card">
+                <div class="hardware-collage-grid">
+                  <div class="hardware-photo-badge">
+                    <i class="fa-solid fa-images"></i>
+                    <span>3-Photo Collage</span>
+                  </div>
+
+                  <!-- Tile 1 (Top Wide): Full RC Control Car + Joystick + Laptop Setup -->
+                  <div class="hardware-collage-tile hardware-collage-tile-wide"
+                    onclick="openPhotoModal('assets/rc_car_3.jpg', 'RC Control Car — Full Setup', 'Complete RC Control Car build with 4WD chassis, wired joystick controller, 18650 Li-ion battery pack, L298N motor driver, and TitanX Robotics setup.', 'Kolkata, West Bengal', '09 Jun 2026')"
+                    title="Click to enlarge setup photo">
+                    <img src="assets/rc_car_3.jpg" alt="RC Control Car full setup with joystick controller and laptop"
+                      class="hardware-collage-img">
+                    <div class="hardware-collage-overlay">
+                      <span class="hardware-collage-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> View
+                        Setup</span>
+                    </div>
+                  </div>
+
+                  <!-- Tile 2 (Bottom Left): Side View with L298N & Breadboard -->
+                  <div class="hardware-collage-tile"
+                    onclick="openPhotoModal('assets/rc_car_1.jpg', 'RC Control Car — Circuit &amp; Driver', 'Side view of the RC Control Car highlighting the L298N motor driver, 18650 power cells, and breadboard jumper wiring.', 'Kolkata, West Bengal', '09 Jun 2026')"
+                    title="Click to enlarge circuit side view">
+                    <img src="assets/rc_car_1.jpg"
+                      alt="RC Control Car side view with L298N driver and breadboard wiring"
+                      class="hardware-collage-img">
+                    <div class="hardware-collage-overlay">
+                      <span class="hardware-collage-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> Circuit
+                        View</span>
+                    </div>
+                  </div>
+
+                  <!-- Tile 3 (Bottom Right): Front Chassis & LED Assembly -->
+                  <div class="hardware-collage-tile"
+                    onclick="openPhotoModal('assets/rc_car_2.jpg', 'RC Control Car — Front Chassis', 'Front close-up of the acrylic 4WD RC Control Car chassis, LED indicator circuit, and breadboard connections.', 'Kolkata, West Bengal', '09 Jun 2026')"
+                    title="Click to enlarge front chassis view">
+                    <img src="assets/rc_car_2.jpg" alt="RC Control Car front chassis and LED wiring close-up"
+                      class="hardware-collage-img">
+                    <div class="hardware-collage-overlay">
+                      <span class="hardware-collage-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> Front
+                        Angle</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hardware-photo-body">
+                  <div class="hardware-meta-pills">
+                    <span class="hardware-meta-pill"><i class="fa-regular fa-calendar"></i> 09 Jun 2026</span>
+                    <span class="hardware-meta-pill hardware-meta-loc"><i class="fa-solid fa-location-dot"></i> Kolkata,
+                      West Bengal</span>
+                  </div>
+
+                  <h3 class="hardware-photo-title">RC Control Car</h3>
+
+                  <p class="hardware-photo-desc">
+                    Multi-angle 4WD RC Control Car hardware build featuring an L298N dual H-bridge motor driver, triple
+                    18650 Li-ion battery bank, breadboard circuit routing, front LED indicators, and joystick control
+                    tested alongside the TitanX Robotics workspace.
+                  </p>
+
+                  <div class="hardware-photo-tags">
+                    <span class="tag">RC Control Car</span>
+                    <span class="tag">L298N Driver</span>
+                    <span class="tag">Joystick Control</span>
+                    <span class="tag">TitanX Robotics</span>
+                  </div>
+
+                  <div class="hardware-photo-actions">
+                    <button class="btn btn-primary photo-zoom-btn"
+                      onclick="openPhotoModal('assets/rc_car_3.jpg', 'RC Control Car — Full Setup', 'Complete RC Control Car build with 4WD chassis, wired joystick controller, 18650 Li-ion battery pack, L298N motor driver, and TitanX Robotics setup.', 'Kolkata, West Bengal', '09 Jun 2026')">
+                      <i class="fa-solid fa-expand"></i>
+                      <span>View Main Photo</span>
+                    </button>
+                    <button class="btn btn-secondary"
+                      onclick="openPhotoModal('assets/rc_car_1.jpg', 'RC Control Car — Circuit &amp; Driver', 'Side view of the RC Control Car highlighting the L298N motor driver, 18650 power cells, and breadboard jumper wiring.', 'Kolkata, West Bengal', '09 Jun 2026')">
+                      <i class="fa-solid fa-microchip"></i>
+                      <span>Circuit Close-Up</span>
+                    </button>
+                  </div>
+
+                  <div class="cert-card-bottom-strip hardware-card-bottom-strip">
+                    <span class="cert-build-label">HARDWARE PROJECT 02</span>
+                    <button class="cert-next-link" onclick="nextHardwareSlide()">
+                      CLICK TO NEXT <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Path Follower Robot (3-Photo Collage) -->
+            <div class="hardware-slide-item pos-2">
+              <div class="hardware-photo-card featured hardware-collage-card">
+                <div class="hardware-collage-grid">
+                  <div class="hardware-photo-badge">
+                    <i class="fa-solid fa-images"></i>
+                    <span>3-Photo Collage</span>
+                  </div>
+
+                  <!-- Tile 1 (Top Wide): Robot on Black Track -->
+                  <div class="hardware-collage-tile hardware-collage-tile-wide"
+                    onclick="openPhotoModal('assets/line_follower_2.jpg', 'Path Follower Robot — Track Test', 'Autonomous line-following robot on black track with dual IR sensors, front caster wheel, 18650 battery pack, and breadboard wiring.', 'Kolkata, West Bengal', '2026')"
+                    title="Click to enlarge track test photo">
+                    <img src="assets/line_follower_2.jpg" alt="Path follower robot car on black track"
+                      class="hardware-collage-img">
+                    <div class="hardware-collage-overlay">
+                      <span class="hardware-collage-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> Track
+                        View</span>
+                    </div>
+                  </div>
+
+                  <!-- Tile 2 (Bottom Left): Dual IR Sensor Module Close-Up -->
+                  <div class="hardware-collage-tile"
+                    onclick="openPhotoModal('assets/line_follower_1.jpg', 'Path Follower Robot — Dual IR Sensors', 'Close-up of the front-mounted dual IR obstacle/line sensor modules with potentiometer calibration and breadboard jumper connections.', 'Kolkata, West Bengal', '2026')"
+                    title="Click to enlarge IR sensor close-up">
+                    <img src="assets/line_follower_1.jpg" alt="Dual IR sensor modules mounted on line follower robot"
+                      class="hardware-collage-img">
+                    <div class="hardware-collage-overlay">
+                      <span class="hardware-collage-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i> IR
+                        Sensors</span>
+                    </div>
+                  </div>
+
+                  <!-- Tile 3 (Bottom Right): ESP32 / Microcontroller & USB Debug -->
+                  <div class="hardware-collage-tile"
+                    onclick="openPhotoModal('assets/line_follower_3.jpg', 'Path Follower Robot — Controller &amp; Wiring', 'Side view on the track showing the microcontroller board, USB programming link, and signal routing to the IR array and motor driver.', 'Kolkata, West Bengal', '2026')"
+                    title="Click to enlarge controller wiring view">
+                    <img src="assets/line_follower_3.jpg"
+                      alt="Microcontroller board and jumper wiring on path follower robot" class="hardware-collage-img">
+                    <div class="hardware-collage-overlay">
+                      <span class="hardware-collage-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i>
+                        Controller</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hardware-photo-body">
+                  <div class="hardware-meta-pills">
+                    <span class="hardware-meta-pill"><i class="fa-solid fa-robot"></i> Autonomous Build</span>
+                    <span class="hardware-meta-pill hardware-meta-loc"><i class="fa-solid fa-location-dot"></i> Kolkata,
+                      West Bengal</span>
+                  </div>
+
+                  <h3 class="hardware-photo-title">Path Follower Robot (ESP32)</h3>
+
+                  <p class="hardware-photo-desc">
+                    Autonomous line-following robot built with front-mounted dual IR sensors, caster wheel steering,
+                    breadboard signal routing, 18650 Li-ion power supply, and ESP32 microcontroller control tested on a
+                    black-line track.
+                  </p>
+
+                  <div class="hardware-photo-tags">
+                    <span class="tag">Path Follower</span>
+                    <span class="tag">ESP32</span>
+                    <span class="tag">Dual IR Sensors</span>
+                    <span class="tag">Autonomous Robot</span>
+                  </div>
+
+                  <div class="hardware-photo-actions">
+                    <button class="btn btn-primary photo-zoom-btn"
+                      onclick="openPhotoModal('assets/line_follower_2.jpg', 'Path Follower Robot — Track Test', 'Autonomous line-following robot on black track with dual IR sensors, front caster wheel, 18650 battery pack, and breadboard wiring.', 'Kolkata, West Bengal', '2026')">
+                      <i class="fa-solid fa-expand"></i>
+                      <span>View Track Photo</span>
+                    </button>
+                    <button class="btn btn-secondary"
+                      onclick="openPhotoModal('assets/line_follower_1.jpg', 'Path Follower Robot — Dual IR Sensors', 'Close-up of the front-mounted dual IR obstacle/line sensor modules with potentiometer calibration and breadboard jumper connections.', 'Kolkata, West Bengal', '2026')">
+                      <i class="fa-solid fa-microchip"></i>
+                      <span>IR Sensor Close-Up</span>
+                    </button>
+                  </div>
+
+                  <div class="cert-card-bottom-strip hardware-card-bottom-strip">
+                    <span class="cert-build-label">HARDWARE PROJECT 03</span>
+                    <button class="cert-next-link" onclick="nextHardwareSlide()">
+                      CLICK TO NEXT <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Smart Traffic System -->
+            <div class="hardware-slide-item pos-hidden">
+              <div class="hardware-photo-card featured">
+                <div class="hardware-photo-frame"
+                  onclick="openPhotoModal('assets/smart_traffic_system.jpg', 'Smart Traffic System', 'Automated Smart Traffic System prototype using an HC-SR04 ultrasonic vehicle sensor, breadboard circuit, status LEDs, and motorized barrier gate.', 'Kolkata, West Bengal', '2026')"
+                  title="Click to view full photo">
+                  <img src="assets/smart_traffic_system.jpg"
+                    alt="Smart Traffic System prototype with ultrasonic sensor and TitanX Robotics barrier gate"
+                    class="hardware-photo-img" style="object-position: center center;">
+                  <div class="hardware-photo-badge">
+                    <i class="fa-solid fa-traffic-light"></i>
+                    <span>Smart Traffic</span>
+                  </div>
+                  <div class="hardware-photo-overlay">
+                    <div class="hardware-zoom-pill">
+                      <i class="fa-solid fa-magnifying-glass-plus"></i>
+                      <span>View Full Photo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hardware-photo-body">
+                  <div class="hardware-meta-pills">
+                    <span class="hardware-meta-pill"><i class="fa-solid fa-traffic-light"></i> Automation
+                      Prototype</span>
+                    <span class="hardware-meta-pill hardware-meta-loc"><i class="fa-solid fa-location-dot"></i> Kolkata,
+                      West Bengal</span>
+                  </div>
+
+                  <h3 class="hardware-photo-title">Smart Traffic System</h3>
+
+                  <p class="hardware-photo-desc">
+                    Automated Smart Traffic System prototype featuring an HC-SR04 ultrasonic proximity sensor,
+                    breadboard circuit control, signal LEDs, and a TitanX Robotics automated barrier arm that detects
+                    approaching vehicles on the lane.
+                  </p>
+
+                  <div class="hardware-photo-tags">
+                    <span class="tag">Smart Traffic System</span>
+                    <span class="tag">HC-SR04 Ultrasonic</span>
+                    <span class="tag">Automated Gate</span>
+                    <span class="tag">TitanX Robotics</span>
+                  </div>
+
+                  <div class="hardware-photo-actions">
+                    <button class="btn btn-primary photo-zoom-btn"
+                      onclick="openPhotoModal('assets/smart_traffic_system.jpg', 'Smart Traffic System', 'Automated Smart Traffic System prototype using an HC-SR04 ultrasonic vehicle sensor, breadboard circuit, status LEDs, and motorized barrier gate.', 'Kolkata, West Bengal', '2026')">
+                      <i class="fa-solid fa-expand"></i>
+                      <span>Enlarge Photo</span>
+                    </button>
+                    <a href="assets/smart_traffic_system.jpg" target="_blank" class="btn btn-secondary">
+                      <i class="fa-solid fa-up-right-from-square"></i>
+                      <span>Original Image</span>
+                    </a>
+                  </div>
+
+                  <div class="cert-card-bottom-strip hardware-card-bottom-strip">
+                    <span class="cert-build-label">HARDWARE PROJECT 04</span>
+                    <button class="cert-next-link" onclick="nextHardwareSlide()">
+                      CLICK TO NEXT <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 5: Smart Dustbin -->
+            <div class="hardware-slide-item pos-hidden">
+              <div class="hardware-photo-card featured">
+                <div class="hardware-photo-frame"
+                  onclick="openPhotoModal('assets/smart_dustbin.jpg', 'Smart Dustbin', 'Contactless Smart Dustbin built with Arduino Uno, HC-SR04 ultrasonic proximity sensor, and servo-actuated automatic lid.', 'Kolkata, West Bengal', '2026')"
+                  title="Click to view full photo">
+                  <img src="assets/smart_dustbin.jpg"
+                    alt="Smart Dustbin hardware prototype with Arduino Uno, HC-SR04 ultrasonic sensor, and servo motor"
+                    class="hardware-photo-img" style="object-position: center 25%;">
+                  <div class="hardware-photo-badge">
+                    <i class="fa-solid fa-dumpster"></i>
+                    <span>Smart Dustbin</span>
+                  </div>
+                  <div class="hardware-photo-overlay">
+                    <div class="hardware-zoom-pill">
+                      <i class="fa-solid fa-magnifying-glass-plus"></i>
+                      <span>View Full Photo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hardware-photo-body">
+                  <div class="hardware-meta-pills">
+                    <span class="hardware-meta-pill"><i class="fa-solid fa-microchip"></i> Arduino Automation</span>
+                    <span class="hardware-meta-pill hardware-meta-loc"><i class="fa-solid fa-location-dot"></i> Kolkata,
+                      West Bengal</span>
+                  </div>
+
+                  <h3 class="hardware-photo-title">Smart Dustbin</h3>
+
+                  <p class="hardware-photo-desc">
+                    Contactless Smart Dustbin prototype powered by Arduino Uno, an HC-SR04 ultrasonic distance sensor,
+                    and a top-mounted servo motor that automatically opens the lid when hand proximity is detected.
+                  </p>
+
+                  <div class="hardware-photo-tags">
+                    <span class="tag">Smart Dustbin</span>
+                    <span class="tag">Arduino Uno</span>
+                    <span class="tag">HC-SR04 Ultrasonic</span>
+                    <span class="tag">Servo Motor</span>
+                  </div>
+
+                  <div class="hardware-photo-actions">
+                    <button class="btn btn-primary photo-zoom-btn"
+                      onclick="openPhotoModal('assets/smart_dustbin.jpg', 'Smart Dustbin', 'Contactless Smart Dustbin built with Arduino Uno, HC-SR04 ultrasonic proximity sensor, and servo-actuated automatic lid.', 'Kolkata, West Bengal', '2026')">
+                      <i class="fa-solid fa-expand"></i>
+                      <span>Enlarge Photo</span>
+                    </button>
+                    <a href="assets/smart_dustbin.jpg" target="_blank" class="btn btn-secondary">
+                      <i class="fa-solid fa-up-right-from-square"></i>
+                      <span>Original Image</span>
+                    </a>
+                  </div>
+
+                  <div class="cert-card-bottom-strip hardware-card-bottom-strip">
+                    <span class="cert-build-label">HARDWARE PROJECT 05</span>
+                    <button class="cert-next-link" onclick="nextHardwareSlide()">
+                      CLICK TO NEXT <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+        </div>
+
+        <!-- Hardware Carousel Navigation Controls Bar -->
+        <div class="cert-carousel-controls hardware-carousel-controls">
+          <button class="cert-control-btn prev-btn" id="hw-prev-btn" onclick="prevHardwareSlide()"
+            aria-label="Previous Hardware Project">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <div class="cert-counter-pill" id="hw-counter-pill">
+            <span id="hw-current-index">01</span> / <span id="hw-total-slides">05</span>
+          </div>
+
+          <button class="cert-control-btn next-btn" id="hw-next-btn" onclick="nextHardwareSlide()"
+            aria-label="Next Hardware Project">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE TIMELINE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">/// CAREER PATH</span>
+        <h2 class="section-title">Experience & <span class="gradient-text">Milestones</span></h2>
+        <p class="section-desc">My professional journey in software engineering and technical leadership.</p>
+      </div>
+
+      <div class="timeline">
+        <!-- Milestone 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2025 - 2026</div>
+            <h3 class="timeline-role">Senior Full-Stack Engineer</h3>
+            <p class="timeline-company">Tech Innovators Corp</p>
+            <p class="timeline-details">
+              Leading the core architecture team building microservices and sleek React/Next.js frontends. Optimized API
+              latency by 45% and mentored junior developers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2025 - 2026</div>
+            <h3 class="timeline-role">Full Stack Developer</h3>
+            <p class="timeline-company">Digital Solutions Studio</p>
+            <p class="timeline-details">
+              Designed responsive client dashboards, integrated payment gateways, and engineered scalable Node.js
+              microservices handling thousands of daily active users.
+            </p>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="timeline-date">2025 - 2026</div>
+            <h3 class="timeline-role">Software Engineering Intern</h3>
+            <p class="timeline-company">NextGen Tech Labs</p>
+            <p class="timeline-details">
+              Built automated CI/CD pipeline tests, refactored legacy JavaScript modules to modern ES6+, and contributed
+              to open-source developer toolkits.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS & CREDENTIALS SECTION (CAROUSEL SLIDER) -->
+  <section id="certifications">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">/// HONORS & CREDENTIALS</span>
+        <h2 class="section-title">Certifications & <span class="gradient-text">Verified Badges</span></h2>
+        <p class="section-desc">Interactive showcase of industry-recognized certifications and specialized technical
+          credentials achieved by Sayan Pattanayak.</p>
+      </div>
+
+      <div class="cert-stack-container">
+        <!-- 3D Card Deck Stack -->
+        <div class="cert-stack-deck" id="cert-stack-deck">
+
+          <!-- Card 1: NASSCOM Gen AI Tools Gold Certificate -->
+          <div class="cert-card-item pos-0">
+            <div class="certificate-card cert-featured-card">
+              <div class="cert-card-top-bar">
+                <div class="cert-brand">
+                  <div class="cert-icon-wrapper" style="background: rgba(236, 72, 153, 0.15); color: #ec4899;">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  </div>
+                  <div>
+                    <h5 class="cert-brand-title">NASSCOM & Govt. of India</h5>
+                    <span class="cert-brand-sub">IT-ITeS Sector Skills Council</span>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <a href="nasscom.pdf" target="_blank" class="cert-expand-btn"
+                    style="background: rgba(6, 182, 212, 0.08); color: var(--accent-secondary); border-color: rgba(6, 182, 212, 0.3);">
+                    <i class="fa-solid fa-file-pdf"></i> PDF
+                  </a>
+                  <button class="cert-expand-btn"
+                    onclick="openCertModal('Gen AI Tools Professional Certification', 'NASSCOM (Govt. Approved)', '26/08/2026', 'FSP/2026/8/10369473', 'Generative AI Tools, LLMs, Prompt Engineering, Model Optimization, AI Applications (93.00% Score - Gold Badge)', 'assets/nasscom_cert.jpg', 'nasscom.pdf')">
+                    <i class="fa-solid fa-expand"></i> Expand
+                  </button>
+                </div>
+              </div>
+
+              <h3 class="cert-main-title">Gen AI Tools Professional Certification</h3>
+
+              <div class="cert-meta-row">
+                <span class="cert-meta-item"><i class="fa-regular fa-calendar"></i> Issued: 26 Aug 2026</span>
+                <span class="cert-meta-item" style="color: #eab308; font-weight: 700;"><i class="fa-solid fa-medal"></i>
+                  Gold Badge (93.00% Score)</span>
+                <span class="cert-meta-item"><i class="fa-solid fa-fingerprint"></i> ID: FSP/2026/8/10369473</span>
+              </div>
+
+              <div class="cert-tags-row">
+                <span class="cert-tag-pill"
+                  style="border-color: #ec4899; color: #ec4899; background: rgba(236, 72, 153, 0.08);"><i
+                    class="fa-solid fa-award"></i> Gold (93% Score)</span>
+                <span class="cert-tag-pill">Gen AI Tools</span>
+                <span class="cert-tag-pill">Prompt Engineering</span>
+                <span class="cert-tag-pill">NSQF Level 5</span>
+              </div>
+
+              <div class="cert-preview-box cert-image-preview-box"
+                onclick="openCertModal('Gen AI Tools Professional Certification', 'NASSCOM (Govt. Approved)', '26/08/2026', 'FSP/2026/8/10369473', 'Generative AI Tools, LLMs, Prompt Engineering, Model Optimization, AI Applications (93.00% Score - Gold Badge)', 'assets/nasscom_cert.jpg', 'nasscom.pdf')"
+                style="cursor: pointer;" title="Click to view full enlarged certificate">
+                <div class="cert-preview-bg-glow"
+                  style="background: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, transparent 70%);"></div>
+                <div class="cert-image-container">
+                  <img src="assets/nasscom_cert.jpg" alt="Sayan Pattanayak NASSCOM Gen AI Tools Certificate"
+                    class="cert-real-img">
+                </div>
+              </div>
+
+              <div class="cert-card-bottom-strip">
+                <span class="cert-build-label">OFFICIAL CREDENTIAL BUILD</span>
+                <button class="cert-next-link" onclick="nextCertSlide()">
+                  CLICK TO NEXT <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: IBM RAG Certificate (ibm1.jpeg) -->
+          <div class="cert-card-item pos-1">
+            <div class="certificate-card cert-featured-card">
+              <div class="cert-card-top-bar">
+                <div class="cert-brand">
+                  <div class="cert-icon-wrapper" style="background: rgba(15, 98, 254, 0.15); color: #0f62fe;">
+                    <i class="fa-solid fa-layer-group"></i>
+                  </div>
+                  <div>
+                    <h5 class="cert-brand-title">IBM SkillsBuild • Adobe System</h5>
+                    <span class="cert-brand-sub">Enterprise AI Mastery Track</span>
+                  </div>
+                </div>
+                <button class="cert-expand-btn"
+                  style="background: rgba(15, 98, 254, 0.08); color: #0f62fe; border-color: rgba(15, 98, 254, 0.3);"
+                  onclick="openCertModal('Intro to Retrieval Augmented Generation', 'IBM SkillsBuild', '04 Sep 2025', 'ALM-COURSE_3825461', 'Retrieval Augmented Generation, Vector DBs, LLM Context Embedding, Information Retrieval (1 hr 30 mins)', 'assets/ibm1.jpeg')">
+                  <i class="fa-solid fa-expand"></i> Expand
+                </button>
+              </div>
+
+              <h3 class="cert-main-title">Intro to Retrieval Augmented Generation</h3>
+
+              <div class="cert-meta-row">
+                <span class="cert-meta-item"><i class="fa-regular fa-calendar"></i> Issued: 04 Sep 2025</span>
+                <span class="cert-meta-item" style="color: #0f62fe; font-weight: 700;"><i class="fa-solid fa-clock"></i>
+                  1.5 Learning Hours</span>
+                <span class="cert-meta-item"><i class="fa-solid fa-fingerprint"></i> ID: ALM-COURSE_3825461</span>
+              </div>
+
+              <div class="cert-tags-row">
+                <span class="cert-tag-pill"
+                  style="border-color: #0f62fe; color: #0f62fe; background: rgba(15, 98, 254, 0.08);"><i
+                    class="fa-solid fa-award"></i> IBM Certified</span>
+                <span class="cert-tag-pill">RAG Architecture</span>
+                <span class="cert-tag-pill">Vector Search</span>
+                <span class="cert-tag-pill">LLM Embedding</span>
+              </div>
+
+              <div class="cert-preview-box cert-image-preview-box"
+                onclick="openCertModal('Intro to Retrieval Augmented Generation', 'IBM SkillsBuild', '04 Sep 2025', 'ALM-COURSE_3825461', 'Retrieval Augmented Generation, Vector DBs, LLM Context Embedding, Information Retrieval (1 hr 30 mins)', 'assets/ibm1.jpeg')"
+                style="cursor: pointer;" title="Click to view full enlarged certificate">
+                <div class="cert-preview-bg-glow"
+                  style="background: radial-gradient(circle, rgba(15, 98, 254, 0.3) 0%, transparent 70%);"></div>
+                <div class="cert-image-container">
+                  <img src="assets/ibm1.jpeg" alt="Sayan Pattanayak IBM RAG Certificate" class="cert-real-img">
+                </div>
+              </div>
+
+              <div class="cert-card-bottom-strip">
+                <span class="cert-build-label">IBM VERIFIED CREDENTIAL BUILD</span>
+                <button class="cert-next-link" onclick="nextCertSlide()">
+                  CLICK TO NEXT <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: IBM AI Ethics Certificate (ibm2.jpeg) -->
+          <div class="cert-card-item pos-2">
+            <div class="certificate-card cert-featured-card">
+              <div class="cert-card-top-bar">
+                <div class="cert-brand">
+                  <div class="cert-icon-wrapper" style="background: rgba(15, 98, 254, 0.15); color: #0f62fe;">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                  </div>
+                  <div>
+                    <h5 class="cert-brand-title">IBM SkillsBuild • Moodle System</h5>
+                    <span class="cert-brand-sub">Responsible AI Track</span>
+                  </div>
+                </div>
+                <button class="cert-expand-btn"
+                  style="background: rgba(15, 98, 254, 0.08); color: #0f62fe; border-color: rgba(15, 98, 254, 0.3);"
+                  onclick="openCertModal('Ethical Considerations for Generative AI', 'IBM SkillsBuild', '04 Sep 2025', 'MDL-571', 'AI Ethics, Algorithmic Bias Mitigation, Responsible AI Governance, Generative AI Safety Frameworks (1 hr 30 mins)', 'assets/ibm2.jpeg')">
+                  <i class="fa-solid fa-expand"></i> Expand
+                </button>
+              </div>
+
+              <h3 class="cert-main-title">Ethical Considerations for Generative AI</h3>
+
+              <div class="cert-meta-row">
+                <span class="cert-meta-item"><i class="fa-regular fa-calendar"></i> Issued: 04 Sep 2025</span>
+                <span class="cert-meta-item" style="color: #0f62fe; font-weight: 700;"><i class="fa-solid fa-clock"></i>
+                  1.5 Learning Hours</span>
+                <span class="cert-meta-item"><i class="fa-solid fa-fingerprint"></i> ID: MDL-571</span>
+              </div>
+
+              <div class="cert-tags-row">
+                <span class="cert-tag-pill"
+                  style="border-color: #0f62fe; color: #0f62fe; background: rgba(15, 98, 254, 0.08);"><i
+                    class="fa-solid fa-award"></i> IBM Certified</span>
+                <span class="cert-tag-pill">AI Ethics</span>
+                <span class="cert-tag-pill">Responsible AI</span>
+                <span class="cert-tag-pill">Bias Mitigation</span>
+              </div>
+
+              <div class="cert-preview-box cert-image-preview-box"
+                onclick="openCertModal('Ethical Considerations for Generative AI', 'IBM SkillsBuild', '04 Sep 2025', 'MDL-571', 'AI Ethics, Algorithmic Bias Mitigation, Responsible AI Governance, Generative AI Safety Frameworks (1 hr 30 mins)', 'assets/ibm2.jpeg')"
+                style="cursor: pointer;" title="Click to view full enlarged certificate">
+                <div class="cert-preview-bg-glow"
+                  style="background: radial-gradient(circle, rgba(15, 98, 254, 0.3) 0%, transparent 70%);"></div>
+                <div class="cert-image-container">
+                  <img src="assets/ibm2.jpeg" alt="Sayan Pattanayak IBM AI Ethics Certificate" class="cert-real-img">
+                </div>
+              </div>
+
+              <div class="cert-card-bottom-strip">
+                <span class="cert-build-label">IBM VERIFIED CREDENTIAL BUILD</span>
+                <button class="cert-next-link" onclick="nextCertSlide()">
+                  CLICK TO NEXT <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Carousel Navigation Controls Bar -->
+        <div class="cert-carousel-controls">
+          <button class="cert-control-btn prev-btn" id="cert-prev-btn" onclick="prevCertSlide()"
+            aria-label="Previous Certificate">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <div class="cert-counter-pill" id="cert-counter-pill">
+            <span id="cert-current-index">01</span> / <span id="cert-total-slides">03</span>
+          </div>
+
+          <button class="cert-control-btn next-btn" id="cert-next-btn" onclick="nextCertSlide()"
+            aria-label="Next Certificate">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CV / RESUME TEMPLATE SECTION -->
+  <section id="resume">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">/// CURRICULUM VITAE</span>
+        <h2 class="section-title">Interactive Resume &amp; <span class="gradient-text">Official CV</span></h2>
+        <p class="section-desc">View Sayan Pattanayak's complete Curriculum Vitae. Explore the interactive ATS web
+          template below or view/download the original <strong class="gradient-text">cv.pdf</strong> file.</p>
+      </div>
+
+      <!-- CV Top Toolbar & View Mode Switcher -->
+      <div class="cv-toolbar-wrapper">
+        <div class="cv-mode-tabs">
+          <button class="cv-tab-btn active" onclick="switchCvTab('web-template')" id="tab-btn-web-template">
+            <i class="fa-solid fa-address-card"></i> <span>Interactive Web Resume</span>
+          </button>
+          <button class="cv-tab-btn" onclick="switchCvTab('pdf-pages')" id="tab-btn-pdf-pages">
+            <i class="fa-solid fa-images"></i> <span>Visual PDF Pages</span>
+          </button>
+          <button class="cv-tab-btn" onclick="switchCvTab('pdf-embed')" id="tab-btn-pdf-embed">
+            <i class="fa-solid fa-file-pdf"></i> <span>Live PDF Viewer</span>
+          </button>
+        </div>
+
+        <div class="cv-action-group">
+          <a href="cv.pdf" download="Sayan_Pattanayak_CV.pdf" target="_blank" class="btn btn-primary cv-action-btn"
+            title="Download official cv.pdf file">
+            <i class="fa-solid fa-download"></i>
+            <span>Download cv.pdf</span>
+          </a>
+          <button class="btn btn-secondary cv-action-btn" onclick="openCvModal()" title="Open CV in enlarged modal">
+            <i class="fa-solid fa-expand"></i>
+            <span>Enlarge Viewer</span>
+          </button>
+          <button class="btn btn-secondary cv-action-btn" onclick="printCv()" title="Print CV template">
+            <i class="fa-solid fa-print"></i>
+            <span>Print CV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: INTERACTIVE ATS WEB TEMPLATE -->
+      <div class="cv-tab-content active" id="cv-tab-web-template">
+        <div class="cv-paper-container">
+
+          <!-- CV Header Card -->
+          <div class="cv-header-card">
+            <div class="cv-avatar-box">
+              <img src="assets/avatar.jpg" alt="Sayan Pattanayak" class="cv-avatar-img">
+            </div>
+            <div class="cv-header-info">
+              <div class="cv-badge-row">
+                <span class="cv-status-badge"><span class="status-dot"></span> B.Tech CSE (2nd Year)</span>
+                <span class="cv-verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Profile</span>
+              </div>
+              <h1 class="cv-name">SAYAN PATTANAYAK</h1>
+              <h3 class="cv-headline">Computer Science Engineering Student &amp; Hardware Leader</h3>
+
+              <div class="cv-contact-grid">
+                <a href="mailto:pattanayaksayan20@gmail.com" class="cv-contact-item">
+                  <i class="fa-solid fa-envelope"></i> <span>pattanayaksayan20@gmail.com</span>
+                </a>
+                <span class="cv-contact-item">
+                  <i class="fa-solid fa-location-dot"></i> <span>East Medinipur, West Bengal, India</span>
+                </span>
+                <a href="https://linkedin.com/in/sayan-pattanayak-46a5a43b9" target="_blank" class="cv-contact-item">
+                  <i class="fa-brands fa-linkedin"></i> <span>linkedin.com/in/sayan-pattanayak</span>
+                </a>
+                <a href="https://github.com/sayan3239" target="_blank" class="cv-contact-item">
+                  <i class="fa-brands fa-github"></i> <span>github.com/sayan3239</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- CV Body Grid: 2 Column Layout -->
+          <div class="cv-body-grid">
+
+            <!-- LEFT COLUMN -->
+            <div class="cv-left-col">
+
+              <!-- About Me -->
+              <div class="cv-block">
+                <h3 class="cv-block-title"><i class="fa-solid fa-user-gear"></i> About Me</h3>
+                <p class="cv-text">
+                  A motivated and curious Computer Science Engineering student with a strong interest in Software
+                  Development, Artificial Intelligence, Machine Learning, and Robotics. I enjoy building practical
+                  projects using programming and embedded systems. I am a quick learner, problem solver, and team
+                  player, always eager to explore new technologies and create innovative solutions.
+                </p>
+              </div>
+
+              <!-- Education -->
+              <div class="cv-block">
+                <h3 class="cv-block-title"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                <div class="cv-timeline">
+                  <div class="cv-timeline-item">
+                    <div class="cv-timeline-header">
+                      <h4 class="cv-degree">B.Tech in Computer Science Engineering</h4>
+                      <span class="cv-year" id="cv-btech-year">2025 - 2029 (2nd Year)</span>
+                    </div>
+                    <p class="cv-institution">Adamas University, North 24 Parganas</p>
+                    <div class="cv-pill-tag"><i class="fa-solid fa-star"></i> CGPA: 8.5 (till 2nd Year)</div>
+                  </div>
+
+                  <div class="cv-timeline-item">
+                    <div class="cv-timeline-header">
+                      <h4 class="cv-degree">Higher Secondary (Class XII)</h4>
+                      <span class="cv-year">2023 - 2025</span>
+                    </div>
+                    <p class="cv-institution">WBCHSE Council</p>
+                    <div class="cv-pill-tag">Score: 75.8%</div>
+                  </div>
+
+                  <div class="cv-timeline-item">
+                    <div class="cv-timeline-header">
+                      <h4 class="cv-degree">Secondary (Class X)</h4>
+                      <span class="cv-year">2018 - 2023</span>
+                    </div>
+                    <p class="cv-institution">WBBSE Board</p>
+                    <div class="cv-pill-tag">Score: 83.5%</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Academic Subjects -->
+              <div class="cv-block">
+                <h3 class="cv-block-title"><i class="fa-solid fa-book-bookmark"></i> Academic Subjects</h3>
+                <div class="cv-sub-block">
+                  <h5 class="cv-sub-title"><i class="fa-solid fa-check-circle" style="color: #10b981;"></i> 1st Year
+                    (Completed)</h5>
+                  <ul class="cv-list">
+                    <li>Engineering Mathematics - I &amp; II</li>
+                    <li>Engineering Physics &amp; Chemistry</li>
+                    <li>C Programming &amp; Problem Solving</li>
+                    <li>Basic Electrical &amp; Electronics Engineering</li>
+                    <li>Environmental Science</li>
+                  </ul>
+                </div>
+                <div class="cv-sub-block" style="margin-top: 12px;">
+                  <h5 class="cv-sub-title"><i class="fa-solid fa-spinner" style="color: #06b6d4;"></i> 2nd Year
+                    (Current)</h5>
+                  <ul class="cv-list">
+                    <li>Data Structures &amp; Algorithms</li>
+                    <li>Object Oriented Programming (C++)</li>
+                    <li>Database Management Systems (DBMS)</li>
+                    <li>Operating Systems</li>
+                    <li>Computer Organization &amp; Architecture</li>
+                    <li>Design Thinking, Innovation &amp; Venture Ideation</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Technical Skills -->
+              <div class="cv-block">
+                <h3 class="cv-block-title"><i class="fa-solid fa-code"></i> Technical Skills</h3>
+                <div class="cv-skill-group">
+                  <div class="cv-skill-cat">Languages</div>
+                  <div class="cv-tags">
+                    <span class="cv-tag">C</span>
+                    <span class="cv-tag">C++</span>
+                    <span class="cv-tag">Python</span>
+                    <span class="cv-tag">SQL</span>
+                    <span class="cv-tag">HTML5 / CSS3</span>
+                    <span class="cv-tag">JavaScript</span>
+                  </div>
+                </div>
+                <div class="cv-skill-group">
+                  <div class="cv-skill-cat">Databases</div>
+                  <div class="cv-tags">
+                    <span class="cv-tag">MySQL</span>
+                    <span class="cv-tag">SQLite</span>
+                  </div>
+                </div>
+                <div class="cv-skill-group">
+                  <div class="cv-skill-cat">Tools &amp; Platforms</div>
+                  <div class="cv-tags">
+                    <span class="cv-tag">Git</span>
+                    <span class="cv-tag">GitHub</span>
+                    <span class="cv-tag">VS Code</span>
+                    <span class="cv-tag">Google Colab</span>
+                    <span class="cv-tag">Flask</span>
+                  </div>
+                </div>
+                <div class="cv-skill-group">
+                  <div class="cv-skill-cat">Hardware &amp; Embedded</div>
+                  <div class="cv-tags">
+                    <span class="cv-tag">Arduino Uno</span>
+                    <span class="cv-tag">ESP32</span>
+                    <span class="cv-tag">Sensors &amp; Actuators</span>
+                    <span class="cv-tag">IoT Systems</span>
+                    <span class="cv-tag">Motor Drivers</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Certifications -->
+              <div class="cv-block">
+                <h3 class="cv-block-title"><i class="fa-solid fa-award"></i> Certifications</h3>
+                <div class="cv-cert-list">
+                  <div class="cv-cert-item">
+                    <i class="fa-solid fa-medal" style="color: #eab308;"></i>
+                    <div>
+                      <strong>NASSCOM Gen AI Tools Professional</strong>
+                      <div class="cv-cert-sub">Govt. Approved • Gold Badge (93% Score)</div>
+                    </div>
+                  </div>
+                  <div class="cv-cert-item">
+                    <i class="fa-solid fa-layer-group" style="color: #0f62fe;"></i>
+                    <div>
+                      <strong>IBM Retrieval Augmented Generation</strong>
+                      <div class="cv-cert-sub">IBM SkillsBuild • RAG Architecture</div>
+                    </div>
+                  </div>
+                  <div class="cv-cert-item">
+                    <i class="fa-solid fa-scale-balanced" style="color: #0f62fe;"></i>
+                    <div>
+                      <strong>IBM Ethical Considerations for Gen AI</strong>
+                      <div class="cv-cert-sub">IBM SkillsBuild • AI Governance &amp; Safety</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="cv-right-col">
+
+              <!-- Experience & Roles -->
+              <div class="cv-block">
+                <h3 class="cv-block-title"><i class="fa-solid fa-briefcase"></i> Positions &amp; Experience</h3>
+                <div class="cv-exp-card">
+                  <div class="cv-exp-header">
+                    <div>
+                      <h4 class="cv-exp-role">Hardware Leader</h4>
+                      <div class="cv-exp-org">TitanX Robotics</div>
+                    </div>
+                    <span class="cv-exp-period">2026 - Present</span>
+                  </div>
+                  <ul class="cv-list cv-list-check">
+                    <li>Leading the hardware development team for robotics and AI-based embedded projects.</li>
+                    <li>Designing embedded circuit systems, sensor integrations, and hardware prototype builds.</li>
+                    <li>Collaborating with cross-functional software &amp; AI members to develop innovative solutions.
+                    </li>
+                    <li>Managing hardware integration testing, troubleshooting, and microcontroller flashing.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Featured Projects -->
+              <div class="cv-block">
+                <h3 class="cv-block-title"><i class="fa-solid fa-laptop-code"></i> Key Projects</h3>
+                <div class="cv-project-grid">
+
+                  <div class="cv-project-item">
+                    <div class="cv-proj-num">01</div>
+                    <div class="cv-proj-content">
+                      <h4 class="cv-proj-title">AI Health Symptom Checker (Web App)</h4>
+                      <p class="cv-proj-desc">Web-based platform for health symptom analysis using AI/ML logic to
+                        suggest preliminary health guidance based on user input.</p>
+                      <div class="cv-tags">
+                        <span class="cv-tag">Python</span>
+                        <span class="cv-tag">Flask</span>
+                        <span class="cv-tag">HTML/CSS</span>
+                        <span class="cv-tag">AI/ML</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cv-project-item">
+                    <div class="cv-proj-num">02</div>
+                    <div class="cv-proj-content">
+                      <h4 class="cv-proj-title">Smart Dustbin using Arduino</h4>
+                      <p class="cv-proj-desc">Automated contactless waste disposal bin with ultrasonic proximity sensing
+                        and servo lid control mechanism.</p>
+                      <div class="cv-tags">
+                        <span class="cv-tag">Arduino Uno</span>
+                        <span class="cv-tag">HC-SR04</span>
+                        <span class="cv-tag">Servo Motor</span>
+                        <span class="cv-tag">C++</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cv-project-item">
+                    <div class="cv-proj-num">03</div>
+                    <div class="cv-proj-content">
+                      <h4 class="cv-proj-title">Voice Controlled Robot Car</h4>
+                      <p class="cv-proj-desc">4-wheel robotic vehicle with Bluetooth receiver and Android app voice
+                        command controls for 360° maneuverability.</p>
+                      <div class="cv-tags">
+                        <span class="cv-tag">Arduino Uno</span>
+                        <span class="cv-tag">Bluetooth HC-05</span>
+                        <span class="cv-tag">Motor Driver</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cv-project-item">
+                    <div class="cv-proj-num">04</div>
+                    <div class="cv-proj-content">
+                      <h4 class="cv-proj-title">Path Follower Robot (ESP32)</h4>
+                      <p class="cv-proj-desc">Autonomous line-following robot car powered by ESP32 microcontroller with
+                        high-speed IR sensor feedback loops.</p>
+                      <div class="cv-tags">
+                        <span class="cv-tag">ESP32</span>
+                        <span class="cv-tag">IR Array</span>
+                        <span class="cv-tag">L298N Driver</span>
+                        <span class="cv-tag">PWM Speed Control</span>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Future Roadmap Projects -->
+              <div class="cv-block">
+                <h3 class="cv-block-title"><i class="fa-solid fa-rocket"></i> Future Project Roadmap</h3>
+                <div class="cv-roadmap-grid">
+                  <div class="cv-roadmap-chip"><i class="fa-solid fa-brain"></i> AI Study Buddy for Students</div>
+                  <div class="cv-roadmap-chip"><i class="fa-solid fa-house-signal"></i> Smart Home Automation (ESP32)
+                  </div>
+                  <div class="cv-roadmap-chip"><i class="fa-solid fa-wheat-awn"></i> IoT Agriculture Monitoring</div>
+                  <div class="cv-roadmap-chip"><i class="fa-solid fa-robot"></i> AI Powered Robotics Assistant</div>
+                  <div class="cv-roadmap-chip"><i class="fa-solid fa-drone"></i> AI Surveillance Drone</div>
+                  <div class="cv-roadmap-chip"><i class="fa-solid fa-dumpster"></i> Smart Waste Management System</div>
+                </div>
+              </div>
+
+              <!-- Strengths, Interests & Additional Info -->
+              <div class="cv-grid-2col">
+                <div class="cv-block">
+                  <h3 class="cv-block-title"><i class="fa-solid fa-lightbulb"></i> Key Strengths</h3>
+                  <ul class="cv-list cv-list-bullets">
+                    <li>Analytical &amp; Problem Solving</li>
+                    <li>Rapid Tech Acquisition</li>
+                    <li>Cross-functional Collaboration</li>
+                    <li>Time &amp; Workflow Management</li>
+                    <li>Adaptability &amp; Resilience</li>
+                  </ul>
+                </div>
+
+                <div class="cv-block">
+                  <h3 class="cv-block-title"><i class="fa-solid fa-language"></i> Languages</h3>
+                  <ul class="cv-list cv-list-bullets">
+                    <li><strong>English</strong> (Professional)</li>
+                    <li><strong>Bengali</strong> (Native / Fluent)</li>
+                    <li><strong>Hindi</strong> (Conversational)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Career Goals & Personal Details -->
+              <div class="cv-block">
+                <h3 class="cv-block-title"><i class="fa-solid fa-bullseye"></i> Career Goals &amp; Details</h3>
+                <p class="cv-text" style="margin-bottom: 12px;">
+                  Aiming to become an exceptional engineer at the intersection of AI, Robotics, and Embedded Software —
+                  creating high-impact real-world solutions and future technological ventures.
+                </p>
+                <div class="cv-details-table">
+                  <div class="cv-details-row"><span>Nationality:</span> <strong>Indian</strong></div>
+                  <div class="cv-details-row"><span>Location:</span> <strong>East Medinipur, WB, India</strong></div>
+                  <div class="cv-details-row"><span>Availability:</span> <strong style="color: #10b981;">Full-time
+                      Internships / Roles</strong></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB 2: VISUAL PDF PAGES -->
+      <div class="cv-tab-content" id="cv-tab-pdf-pages">
+        <div class="cv-pages-viewer">
+          <div class="cv-pages-header">
+            <h4><i class="fa-solid fa-file-pdf"></i> Original Uploaded CV Document (cv.pdf)</h4>
+            <p>High-resolution rendered pages of Sayan Pattanayak's official CV file (`cv.pdf`). Click any page to view
+              full size.</p>
+          </div>
+
+          <div class="cv-pages-grid">
+            <div class="cv-page-card" onclick="openCvPageLightbox('assets/cv_page_1.jpg')">
+              <div class="cv-page-badge">Page 1</div>
+              <img src="assets/cv_page_1.jpg" alt="Sayan Pattanayak CV Page 1" class="cv-page-img">
+              <div class="cv-page-overlay">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                <span>Click to Enlarge Page 1</span>
+              </div>
+            </div>
+
+            <div class="cv-page-card" onclick="openCvPageLightbox('assets/cv_page_2.jpg')">
+              <div class="cv-page-badge">Page 2</div>
+              <img src="assets/cv_page_2.jpg" alt="Sayan Pattanayak CV Page 2" class="cv-page-img">
+              <div class="cv-page-overlay">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                <span>Click to Enlarge Page 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: LIVE EMBEDDED PDF VIEWER -->
+      <div class="cv-tab-content" id="cv-tab-pdf-embed">
+        <div class="cv-embed-container">
+          <div class="cv-embed-toolbar">
+            <div class="cv-embed-title">
+              <i class="fa-solid fa-file-pdf" style="color: #ef4444; font-size: 1.2rem;"></i>
+              <span>Live Embedded Document Viewer (cv.pdf)</span>
+            </div>
+            <div class="cv-embed-actions">
+              <a href="cv.pdf" target="_blank" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+              </a>
+              <a href="cv.pdf" download="Sayan_Pattanayak_CV.pdf" class="btn btn-primary"
+                style="padding: 6px 14px; font-size: 0.85rem;">
+                <i class="fa-solid fa-download"></i> Download PDF
+              </a>
+            </div>
+          </div>
+
+          <div class="cv-embed-frame-wrapper">
+            <iframe src="cv.pdf#view=FitH&toolbar=1&navpanes=0" class="cv-pdf-iframe"
+              title="Sayan Pattanayak CV PDF Preview">
+              <p>Your browser does not support inline PDFs. <a href="cv.pdf">Click here to download cv.pdf</a>.</p>
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <span class="section-tag">/// GET IN TOUCH</span>
+        <h2 class="section-title">Let's Build Something <span class="gradient-text">Extraordinary</span></h2>
+        <p class="section-desc">Have a new project, role, or collaboration in mind? Feel free to reach out anytime!</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-cards">
+          <div class="info-card">
+            <div class="info-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="info-text">
+              <h4>Direct Email</h4>
+              <p><a href="mailto:pattanayaksayan20@gmail.com">pattanayaksayan20@gmail.com</a></p>
+            </div>
+          </div>
+
+          <a href="https://maps.google.com/?q=Adamas+University,+Barasat,+North+24+Parganas,+West+Bengal,+India"
+            target="_blank" rel="noopener noreferrer" class="info-card"
+            style="text-decoration: none; color: inherit; cursor: pointer;">
+            <div class="info-icon" style="background: rgba(6, 182, 212, 0.12); color: var(--accent-secondary);">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="info-text">
+              <h4>Location <i class="fa-solid fa-arrow-up-right-from-square"
+                  style="font-size: 0.75rem; color: var(--accent-secondary); margin-left: 4px;"></i></h4>
+              <p style="color: var(--text-muted);">Adamas University, Barasat, North 24 Parganas, WB, India</p>
+            </div>
+          </a>
+
+          <div class="info-card">
+            <div class="info-icon" style="background: rgba(236, 72, 153, 0.12); color: var(--accent-tertiary);">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div class="info-text">
+              <h4>Availability</h4>
+              <p>Open for Full-time & Select Consulting</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="user-name">Your Full Name</label>
+              <input type="text" id="user-name" name="name" class="form-input" placeholder="e.g. Rahul Sharma" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="user-email">Email Address</label>
+              <input type="email" id="user-email" name="email" class="form-input" placeholder="e.g. rahul@gmail.com"
+                autocomplete="email" required>
+              <div class="email-validation-msg" id="email-validation-msg" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="user-message">Message</label>
+              <textarea id="user-message" name="message" class="form-textarea"
+                placeholder="Tell me about your project or requirement..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-text">
+        © <span id="current-year"></span> <strong>Sayan Pattanayak</strong>. Built with precision & passion. All rights
+        reserved.
+      </div>
+      <div class="visitor-badge-pill visitor-badge-footer" title="Live Portfolio Visits &amp; Unique Users">
+        <span class="visitor-live-dot" aria-hidden="true"></span>
+        <i class="fa-solid fa-users"></i>
+        <span>Total Visits: <strong id="visitor-visits-footer">--</strong></span>
+        <span class="visitor-sep" aria-hidden="true">|</span>
+        <span>Unique Users: <strong id="visitor-users-footer">--</strong></span>
+      </div>
+      <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast" id="toast">
+    <i id="toast-icon" class="fa-solid fa-circle-check" style="color: #10b981; font-size: 1.3rem;"></i>
+    <span id="toast-message">Message sent successfully! Sayan will reply shortly.</span>
+  </div>
+
+  <!-- Certificate Verification & Large Lightbox Modal -->
+  <div class="cert-modal-backdrop" id="cert-modal-backdrop" onclick="closeCertModal(event)">
+    <div class="cert-modal" onclick="event.stopPropagation()">
+      <div class="cert-modal-header">
+        <button class="cert-modal-close" onclick="closeCertModal()"><i class="fa-solid fa-xmark"></i></button>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <i class="fa-solid fa-award" style="font-size: 1.8rem;"></i>
+          <div>
+            <h4 style="font-size: 1.2rem; font-weight: 700; color: #ffffff; margin: 0;">Verified Certificate Viewer</h4>
+            <span style="font-size: 0.8rem; opacity: 0.85;">Official Authenticated High-Res Record</span>
+          </div>
+        </div>
+      </div>
+      <div class="cert-modal-body">
+
+        <!-- High-Res Large Certificate Image Lightbox Box -->
+        <div id="modal-cert-img-wrapper" class="modal-cert-img-wrapper" style="display: none;">
+          <img id="modal-cert-img" src="" alt="Full High-Res Certificate View" class="modal-cert-full-img"
+            onclick="window.open(this.src, '_blank')" style="cursor: pointer;"
+            title="Click to view full screen original image in new tab">
+          <div style="font-size: 0.78rem; color: #94a3b8; margin-top: 8px; text-align: center;"><i
+              class="fa-solid fa-magnifying-glass-plus"></i> Click image to open original high-resolution file in new
+            tab</div>
+        </div>
+
+        <div class="modal-cert-border">
+          <div class="cert-stamp">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <span class="modal-recipient-label">THIS CERTIFIES THAT</span>
+          <h3 class="modal-recipient-name">Sayan Pattanayak</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 10px;">has successfully completed and
+            demonstrated proficiency in</p>
+          <div class="modal-cert-name" id="modal-cert-title">Full-Stack Web Development Specialization</div>
+
+          <div style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 15px;" id="modal-cert-skills">
+            Skills: React.js, Node.js, Express, MongoDB, RESTful APIs
+          </div>
+
+          <div class="modal-cert-grid">
+            <div>
+              <div class="modal-meta-label">Issuing Authority</div>
+              <div class="modal-meta-val" id="modal-cert-issuer">Coursera / Meta</div>
+            </div>
+            <div>
+              <div class="modal-meta-label">Issue Year / Date</div>
+              <div class="modal-meta-val" id="modal-cert-date">2025</div>
+            </div>
+            <div>
+              <div class="modal-meta-label">Credential ID</div>
+              <div class="modal-meta-val" id="modal-cert-id" style="font-family: var(--font-mono); font-size: 0.82rem;">
+                CERT-FSWD-98214</div>
+            </div>
+            <div>
+              <div class="modal-meta-label">Verification Status</div>
+              <div class="modal-meta-val" style="color: #059669; display: flex; align-items: center; gap: 5px;">
+                <i class="fa-solid fa-circle-check"></i> 100% Authentic
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a id="modal-cert-pdf-btn" href="#" target="_blank" class="btn btn-secondary"
+            style="display: none; align-items: center; justify-content: center; gap: 8px;">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Download / View Original PDF</span>
+          </a>
+          <button class="btn btn-primary" style="flex: 1; justify-content: center;" onclick="copyCertId()">
+            <i class="fa-regular fa-copy"></i>
+            <span>Copy Credential ID</span>
+          </button>
+          <button class="btn btn-secondary" style="flex: 1; justify-content: center;" onclick="closeCertModal()">
+            <span>Close Window</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED CV FULLSCREEN MODAL LIGHTBOX -->
+  <div class="cert-modal-backdrop" id="cv-modal-backdrop" onclick="closeCvModal(event)">
+    <div class="cert-modal cv-modal-large" onclick="event.stopPropagation()">
+      <div class="cert-modal-header">
+        <button class="cert-modal-close" onclick="closeCvModal()"><i class="fa-solid fa-xmark"></i></button>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <i class="fa-solid fa-file-pdf" style="font-size: 1.8rem; color: #ef4444;"></i>
+          <div>
+            <h4 style="font-size: 1.2rem; font-weight: 700; color: #ffffff; margin: 0;">Sayan Pattanayak - Official CV
+              Viewer</h4>
+            <span style="font-size: 0.8rem; opacity: 0.85;">Document File: cv.pdf (422 KB)</span>
+          </div>
+        </div>
+      </div>
+      <div class="cert-modal-body" style="padding: 20px;">
+
+        <div class="cv-modal-controls-row">
+          <button class="cv-modal-tab-btn active" id="modal-tab-embed" onclick="switchModalCvView('embed')"><i
+              class="fa-solid fa-file-pdf"></i> Interactive PDF</button>
+          <button class="cv-modal-tab-btn" id="modal-tab-images" onclick="switchModalCvView('images')"><i
+              class="fa-solid fa-images"></i> Page Images</button>
+
+          <div style="margin-left: auto; display: flex; gap: 8px;">
+            <a href="cv.pdf" download="Sayan_Pattanayak_CV.pdf" class="btn btn-primary"
+              style="padding: 6px 14px; font-size: 0.85rem;">
+              <i class="fa-solid fa-download"></i> Download cv.pdf
+            </a>
+          </div>
+        </div>
+
+        <div id="cv-modal-embed-view" style="height: 80vh; margin-top: 15px;">
+          <iframe src="cv.pdf#view=FitH&toolbar=1" width="100%" height="100%"
+            style="border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: #ffffff;"></iframe>
+        </div>
+
+        <div id="cv-modal-images-view"
+          style="display: none; height: 70vh; overflow-y: auto; margin-top: 15px; padding-right: 5px;">
+          <div style="display: flex; flex-direction: column; gap: 20px; align-items: center;">
+            <img src="assets/cv_page_1.jpg" alt="CV Page 1"
+              style="max-width: 100%; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
+            <img src="assets/cv_page_2.jpg" alt="CV Page 2"
+              style="max-width: 100%; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.5);">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- HARDWARE PHOTO LIGHTBOX MODAL -->
+  <div class="cert-modal-backdrop" id="photo-modal-backdrop" onclick="closePhotoModal(event)">
+    <div class="cert-modal photo-lightbox-modal" onclick="event.stopPropagation()">
+      <div class="cert-modal-header">
+        <button class="cert-modal-close" onclick="closePhotoModal()" aria-label="Close photo viewer"><i
+            class="fa-solid fa-xmark"></i></button>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <i class="fa-solid fa-camera-retro" style="font-size: 1.7rem;"></i>
+          <div>
+            <h4 id="photo-modal-title" style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin: 0;">Hardware
+              Project Photo</h4>
+            <span id="photo-modal-meta" style="font-size: 0.8rem; opacity: 0.9;">Hardware Showcase</span>
+          </div>
+        </div>
+      </div>
+      <div class="cert-modal-body" style="padding: 22px;">
+        <div class="photo-lightbox-img-box">
+          <img id="photo-modal-img" src="" alt="Hardware Project Full View" class="photo-lightbox-img">
+        </div>
+        <p id="photo-modal-desc" class="photo-lightbox-desc"></p>
+        <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a id="photo-modal-open-link" href="#" target="_blank" class="btn btn-primary"
+            style="flex: 1; justify-content: center;">
+            <i class="fa-solid fa-up-right-from-square"></i>
+            <span>Open Full Resolution</span>
+          </a>
+          <button class="btn btn-secondary" style="flex: 1; justify-content: center;" onclick="closePhotoModal()">
+            <span>Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript File -->
+  <script src="script.js"></script>
+</body>
+
+</html>
