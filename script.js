@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 0. Interactive High-Impact Animated Canvas & Spotlight
   const spotlight = document.getElementById('cursor-spotlight');
-  const canvas = document.getElementById('bg-canvasṇ');
+  const canvas = document.getElementById('bg-canvas');
 
   if (canvas) {
     const ctx = canvas.getContext('2d');
