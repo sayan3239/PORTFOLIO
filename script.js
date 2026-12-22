@@ -2044,90 +2044,258 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 /* ==========================================================================
-   Fullscreen Intro Video Controller
+   Fullscreen Custom Cinematic Intro Controller (Canvas + Synth Audio)
    ========================================================================== */
 (function () {
   const overlay = document.getElementById('intro-overlay');
-  const video = document.getElementById('intro-video');
+  const canvas = document.getElementById('intro-canvas');
   const skipBtn = document.getElementById('intro-skip-btn');
   const soundBtn = document.getElementById('intro-sound-btn');
   const soundIcon = document.getElementById('intro-sound-icon');
   const soundLabel = document.getElementById('intro-sound-label');
   const progressBar = document.getElementById('intro-progress-bar');
 
-  if (!overlay || !video) {
+  if (!overlay) {
     document.body.classList.remove('intro-active');
     return;
   }
 
+  const DURATION_MS = 5200;
+  const startTime = performance.now();
   let dismissed = false;
   let rafId = null;
-  let hardTimeout = null;
-  let stallTimeout = null;
-  let autoMutedFallback = false;
-  let userChoseMute = false;
+  let soundPlayed = false;
+  let soundMuted = false;
+  let awaitingGesture = false;
+  let introAudioCtx = null;
 
   function updateSoundUI(isMuted, needsTapHint) {
     if (soundIcon) {
       soundIcon.className = isMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
     }
     if (soundLabel) {
-      if (needsTapHint) {
-        soundLabel.textContent = 'Tap for Sound';
-      } else {
-        soundLabel.textContent = isMuted ? 'Sound Off' : 'Sound On';
-      }
+      soundLabel.textContent = needsTapHint ? 'Tap for Sound' : (isMuted ? 'Sound Off' : 'Sound On');
     }
     if (soundBtn) {
       soundBtn.classList.toggle('needs-interaction', Boolean(needsTapHint));
-      soundBtn.setAttribute('aria-label', isMuted ? 'Unmute intro sound' : 'Mute intro sound');
+      soundBtn.setAttribute('aria-label', isMuted ? 'Play intro sound' : 'Mute intro sound');
     }
   }
 
-  function enableSound() {
-    if (dismissed || userChoseMute) return;
-    video.muted = false;
-    video.volume = 1.0;
-    autoMutedFallback = false;
-    updateSoundUI(false, false);
-    if (video.paused) {
-      video.play().catch(() => { });
+  function playCinematicIntroSound() {
+    if (soundPlayed || soundMuted || dismissed) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+
+    try {
+      if (!introAudioCtx) {
+        introAudioCtx = new Ctx();
+      }
+      if (introAudioCtx.state === 'suspended') {
+        introAudioCtx.resume().catch(() => {});
+      }
+      if (introAudioCtx.state !== 'running') {
+        awaitingGesture = true;
+        updateSoundUI(true, true);
+        return;
+      }
+
+      soundPlayed = true;
+      awaitingGesture = false;
+      updateSoundUI(false, false);
+
+      const ctx = introAudioCtx;
+      const now = ctx.currentTime;
+
+      // Master gain with smooth fade-out
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, now);
+      master.gain.linearRampToValueAtTime(0.22, now + 0.35);
+      master.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+      master.connect(ctx.destination);
+
+      // 1. Deep warm sub-bass swell
+      const sub = ctx.createOscillator();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(55, now);
+      sub.frequency.exponentialRampToValueAtTime(110, now + 1.6);
+      const subGain = ctx.createGain();
+      subGain.gain.setValueAtTime(0.55, now);
+      sub.connect(subGain);
+      subGain.connect(master);
+      sub.start(now);
+      sub.stop(now + 3.5);
+
+      // 2. Futuristic crystalline chord shimmer (A minor 9th airy pad)
+      [220, 329.63, 440, 493.88, 659.25].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq * 0.992, now + idx * 0.08);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + idx * 0.08 + 0.5);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(600, now);
+        filter.frequency.exponentialRampToValueAtTime(2600, now + 1.2);
+        filter.frequency.exponentialRampToValueAtTime(900, now + 3.2);
+
+        g.gain.setValueAtTime(0.0001, now + idx * 0.08);
+        g.gain.linearRampToValueAtTime(0.16 / (idx * 0.2 + 1), now + idx * 0.08 + 0.45);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(master);
+        osc.start(now + idx * 0.08);
+        osc.stop(now + 3.4);
+      });
+    } catch (_) {}
+  }
+
+  // ---- Canvas: Flowing Energy Waves & Floating Starlight Particles ----
+  let ctx2d = null;
+  let w = 0;
+  let h = 0;
+  let particles = [];
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx2d = canvas.getContext('2d');
+    if (ctx2d) {
+      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+    const count = Math.min(95, Math.max(42, Math.floor((w * h) / 14500)));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.7 + Math.random() * 2.1,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: -0.18 - Math.random() * 0.42,
+      alpha: 0.25 + Math.random() * 0.65,
+      hue: Math.random() > 0.3 ? 'rgba(103, 232, 249,' : 'rgba(165, 180, 252,',
+      twinkle: Math.random() * Math.PI * 2
+    }));
   }
 
-  function removeInteractionUnlockListeners() {
-    document.removeEventListener('pointerdown', handleFirstInteraction, true);
-    document.removeEventListener('touchstart', handleFirstInteraction, true);
-    document.removeEventListener('keydown', handleFirstInteraction, true);
+  function drawSideWave(t, baseX, amp, dir, strokeColor, beadColor) {
+    if (!ctx2d) return;
+    const steps = 64;
+    ctx2d.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const py = (i / steps) * h;
+      const offset = Math.sin((py / h) * Math.PI * 3.1 + t * 1.45 * dir) * amp
+        + Math.cos((py / h) * Math.PI * 1.7 - t * 0.9) * (amp * 0.42);
+      const px = baseX + offset * dir;
+      if (i === 0) ctx2d.moveTo(px, py);
+      else ctx2d.lineTo(px, py);
+    }
+    ctx2d.strokeStyle = strokeColor;
+    ctx2d.lineWidth = 1.6;
+    ctx2d.shadowColor = beadColor;
+    ctx2d.shadowBlur = 14;
+    ctx2d.stroke();
+    ctx2d.shadowBlur = 0;
+
+    // Traveling glowing light bead along wave
+    const beadProg = (t * 0.28 + (dir > 0 ? 0.15 : 0.65)) % 1;
+    const by = beadProg * h;
+    const bx = baseX + (Math.sin((by / h) * Math.PI * 3.1 + t * 1.45 * dir) * amp
+      + Math.cos((by / h) * Math.PI * 1.7 - t * 0.9) * (amp * 0.42)) * dir;
+
+    const grad = ctx2d.createRadialGradient(bx, by, 0, bx, by, 14);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.35, beadColor);
+    grad.addColorStop(1, 'transparent');
+    ctx2d.fillStyle = grad;
+    ctx2d.beginPath();
+    ctx2d.arc(bx, by, 14, 0, Math.PI * 2);
+    ctx2d.fill();
   }
 
-  function handleFirstInteraction(e) {
-    if (dismissed || !autoMutedFallback || userChoseMute) {
-      removeInteractionUnlockListeners();
+  function renderFrame(now) {
+    if (dismissed) return;
+    const elapsed = now - startTime;
+    const t = elapsed / 1000;
+
+    if (progressBar) {
+      const pct = Math.min(100, (elapsed / DURATION_MS) * 100);
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+    }
+
+    if (ctx2d && w > 0 && h > 0) {
+      ctx2d.clearRect(0, 0, w, h);
+
+      // Symmetrical undulating energy waves on left & right sides
+      const waveSpan = Math.min(w * 0.18, 190);
+      const amp = Math.min(48, Math.max(22, w * 0.036));
+      drawSideWave(t, waveSpan, amp, 1, 'rgba(34, 211, 238, 0.34)', 'rgba(34, 211, 238, 0.9)');
+      drawSideWave(t * 0.85 + 1.4, waveSpan * 0.72, amp * 0.8, 1, 'rgba(129, 140, 248, 0.22)', 'rgba(165, 180, 252, 0.75)');
+      drawSideWave(t, w - waveSpan, amp, -1, 'rgba(34, 211, 238, 0.34)', 'rgba(34, 211, 238, 0.9)');
+      drawSideWave(t * 0.85 + 1.4, w - waveSpan * 0.72, amp * 0.8, -1, 'rgba(129, 140, 248, 0.22)', 'rgba(165, 180, 252, 0.75)');
+
+      // Drifting glowing particles / dust
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.twinkle += 0.04;
+        if (p.y < -10) {
+          p.y = h + 10;
+          p.x = Math.random() * w;
+        }
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+
+        const a = p.alpha * (0.65 + 0.35 * Math.sin(p.twinkle));
+        ctx2d.fillStyle = `${p.hue}${a.toFixed(2)})`;
+        ctx2d.beginPath();
+        ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx2d.fill();
+      }
+    }
+
+    if (elapsed >= DURATION_MS) {
+      dismissIntro();
+      return;
+    }
+
+    rafId = requestAnimationFrame(renderFrame);
+  }
+
+  function removeUnlockListeners() {
+    document.removeEventListener('pointerdown', handleGestureUnlock, true);
+    document.removeEventListener('touchstart', handleGestureUnlock, true);
+    document.removeEventListener('keydown', handleGestureUnlock, true);
+  }
+
+  function handleGestureUnlock(e) {
+    if (dismissed || soundMuted || !awaitingGesture) {
+      removeUnlockListeners();
       return;
     }
     if (e.type === 'keydown' && e.key === 'Escape') return;
-    const target = e.target;
-    // Let the dedicated Skip and Sound buttons handle their own clicks cleanly
-    if (skipBtn && skipBtn.contains(target)) return;
-    if (soundBtn && soundBtn.contains(target)) return;
-
-    removeInteractionUnlockListeners();
-    enableSound();
+    if (skipBtn && skipBtn.contains(e.target)) return;
+    if (soundBtn && soundBtn.contains(e.target)) return;
+    removeUnlockListeners();
+    playCinematicIntroSound();
   }
 
   function dismissIntro() {
     if (dismissed) return;
     dismissed = true;
+    removeUnlockListeners();
+    window.removeEventListener('resize', resizeCanvas);
 
-    removeInteractionUnlockListeners();
     if (rafId !== null) {
       cancelAnimationFrame(rafId);
       rafId = null;
     }
-    clearTimeout(hardTimeout);
-    clearTimeout(stallTimeout);
-
     if (progressBar) {
       progressBar.style.width = '100%';
     }
@@ -2136,120 +2304,54 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.remove('intro-active');
 
     setTimeout(() => {
-      try {
-        video.pause();
-      } catch (_) { }
       overlay.style.display = 'none';
-    }, 800);
+      if (introAudioCtx) {
+        introAudioCtx.close().catch(() => {});
+        introAudioCtx = null;
+      }
+    }, 900);
   }
 
-  function updateProgress() {
-    if (dismissed) return;
-    if (video.duration && Number.isFinite(video.duration) && video.duration > 0 && progressBar) {
-      const pct = Math.min(100, (video.currentTime / video.duration) * 100);
-      progressBar.style.width = `${pct.toFixed(2)}%`;
-    }
-    rafId = requestAnimationFrame(updateProgress);
-  }
-
-  // Controls
   if (skipBtn) {
     skipBtn.addEventListener('click', dismissIntro);
   }
 
   if (soundBtn) {
     soundBtn.addEventListener('click', () => {
-      if (video.muted || autoMutedFallback) {
-        userChoseMute = false;
-        removeInteractionUnlockListeners();
-        enableSound();
+      if (awaitingGesture || soundMuted) {
+        soundMuted = false;
+        removeUnlockListeners();
+        playCinematicIntroSound();
+        if (soundPlayed) {
+          updateSoundUI(false, false);
+        }
       } else {
-        userChoseMute = true;
-        autoMutedFallback = false;
-        removeInteractionUnlockListeners();
-        video.muted = true;
+        soundMuted = true;
+        if (introAudioCtx) {
+          introAudioCtx.suspend().catch(() => {});
+        }
         updateSoundUI(true, false);
       }
     });
   }
 
-  // Allow Escape key to skip
   document.addEventListener('keydown', (e) => {
     if (!dismissed && e.key === 'Escape') {
       dismissIntro();
     }
   });
 
-  // Video lifecycle events
-  video.addEventListener('ended', dismissIntro);
-  video.addEventListener('error', dismissIntro);
-  video.addEventListener('playing', () => {
-    clearTimeout(stallTimeout);
-    if (rafId === null) {
-      rafId = requestAnimationFrame(updateProgress);
-    }
-  });
+  // Boot intro immediately
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas, { passive: true });
+  rafId = requestAnimationFrame(renderFrame);
 
-  // Safety timeouts so users never get stuck on a black screen
-  stallTimeout = setTimeout(() => {
-    if (!dismissed && video.currentTime === 0) {
-      dismissIntro();
-    }
-  }, 4500);
-
-  hardTimeout = setTimeout(() => {
-    if (!dismissed) {
-      dismissIntro();
-    }
-  }, 14000);
-
-  // Pick portrait/mobile video on narrow or portrait viewports, landscape on desktop
-  const isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 768px), (orientation: portrait)').matches;
-  const desktopSrc = video.dataset.srcDesktop || 'assets/intro.mp4';
-  const mobileSrc = video.dataset.srcMobile || desktopSrc;
-  const chosenSrc = isMobileViewport ? mobileSrc : desktopSrc;
-  if (video.getAttribute('src') !== chosenSrc) {
-    video.src = chosenSrc;
-    video.load();
-  }
-
-  // Attempt playback WITH SOUND ON by default first
-  video.muted = false;
-  video.volume = 1.0;
-  updateSoundUI(false, false);
-
-  const playPromise = video.play();
-  if (playPromise && typeof playPromise.then === 'function') {
-    playPromise
-      .then(() => {
-        if (rafId === null) {
-          rafId = requestAnimationFrame(updateProgress);
-        }
-      })
-      .catch(() => {
-        // Browser blocked unmuted autoplay (no prior user gesture):
-        // play muted immediately so animation runs smoothly, and auto-unmute
-        // on the user's very first tap, click, or keypress.
-        if (dismissed) return;
-        autoMutedFallback = true;
-        video.muted = true;
-        updateSoundUI(true, true);
-
-        document.addEventListener('pointerdown', handleFirstInteraction, true);
-        document.addEventListener('touchstart', handleFirstInteraction, true);
-        document.addEventListener('keydown', handleFirstInteraction, true);
-
-        video.play()
-          .then(() => {
-            if (rafId === null) {
-              rafId = requestAnimationFrame(updateProgress);
-            }
-          })
-          .catch(() => {
-            clearTimeout(stallTimeout);
-            stallTimeout = setTimeout(dismissIntro, 600);
-          });
-      });
+  // Attempt cinematic synth sound on load; gracefully show "Tap for Sound" if browser blocks autoplay
+  playCinematicIntroSound();
+  if (awaitingGesture) {
+    document.addEventListener('pointerdown', handleGestureUnlock, true);
+    document.addEventListener('touchstart', handleGestureUnlock, true);
+    document.addEventListener('keydown', handleGestureUnlock, true);
   }
 })();
 
